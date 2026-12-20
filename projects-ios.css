@@ -1,0 +1,108 @@
+/* ============================================================
+   projects-ios.css — project cards + carousel in the glass style
+   Load AFTER home.css. See the note about the dots in index.html.
+   ============================================================ */
+
+/* section labels */
+.carousel-category {
+  margin: 3rem 0 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.5);
+}
+body.light-mode .carousel-category { color: rgba(8, 15, 27, 0.5); }
+
+/* a few cards sit in the middle; more than fit start scrolling as before */
+.carousel-track {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  gap: 22px;
+}
+
+/* ---------- cards ---------- */
+.project-card {
+  position: relative;
+  width: 340px;
+  padding: 14px 14px 6px;
+  border: 0;
+  border-radius: 30px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.045));
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+          backdrop-filter: blur(24px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: none;
+}
+.project-card:hover { transform: translateZ(0); }
+.project-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(145deg, rgba(255,255,255,.5), rgba(255,255,255,.1) 30%, rgba(255,255,255,.05) 68%, rgba(255,255,255,.38));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+}
+
+.card-picture { border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.14); }
+
+.card-title {
+  margin: 16px 4px 4px;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  background: none;
+  -webkit-text-fill-color: #fff;
+  color: #fff;
+}
+.lang-tools { margin: 0.6rem 4px 0.9rem; gap: 6px; }
+.chip {
+  padding: 5px 11px;
+  font-size: 0.76rem;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+}
+.chip i { color: #8cc7e8; }
+
+/* the description is plain text now, not a box inside a box */
+.card-description {
+  margin: 0 4px 1.1rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-size: 0.93rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* big screens with only a few cards: nothing to scroll, so hide the arrows, dots and hint */
+@media (min-width: 1150px) {
+  .carousel-container:not(:has(.project-card:nth-child(4))) .carousel-header,
+  .carousel-container:not(:has(.project-card:nth-child(4))) .carousel-footer { display: none; }
+  .carousel-container:not(:has(.project-card:nth-child(4))) { padding-bottom: 0; }
+}
+
+/* ---------- light mode ---------- */
+body.light-mode .project-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.55));
+  border: 0;
+  box-shadow: 0 24px 50px -24px rgba(31, 122, 168, 0.3), inset 0 1px 0 #fff;
+}
+body.light-mode .project-card::after {
+  background: linear-gradient(145deg, #fff, rgba(8,15,27,.08) 35%, rgba(8,15,27,.06) 65%, rgba(255,255,255,.95));
+}
+body.light-mode .card-picture { border-color: rgba(8, 15, 27, 0.1); }
+body.light-mode .card-title { background: none; -webkit-text-fill-color: #0b1626; color: #0b1626; }
+body.light-mode .chip { color: #12415c; background: rgba(255, 255, 255, 0.75); border: 1px solid rgba(8, 15, 27, 0.1); }
+body.light-mode .chip i { color: #1f7aa8; }
+body.light-mode .card-description { background: none; border: 0; color: rgba(8, 15, 27, 0.72); }
+
+@media (max-width: 480px) {
+  .project-card { border-radius: 28px; }
+}

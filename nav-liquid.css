@@ -1,0 +1,173 @@
+/* ============================================================
+   nav-liquid.css — liquid glass nav, desktop AND phone menu
+   Load AFTER home.css (and after nav-ios.css for the phone menu),
+   together with nav-liquid.js. Use it INSTEAD of nav-desktop.css.
+   To go back, remove both links.
+   Calmer v2: flat glass bubble, soft edge light, no idle animation.
+   ============================================================ */
+
+@property --nl-x { syntax: '<length-percentage>'; inherits: false; initial-value: 14%; }
+
+/* ---------- the selection bubble (shared) ---------- */
+.nl-bubble {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  border-radius: 999px;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1));
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.2),         /* thin edge */
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),          /* light on the top edge */
+    0 6px 14px -8px rgba(0, 0, 0, 0.4);
+  transition: opacity 0.35s ease, scale 0.25s cubic-bezier(0.32, 1.4, 0.5, 1);
+}
+ul.nl-ready .nl-bubble { opacity: 1; }
+.nl-bubble.nl-press { scale: 0.95; }
+
+/* ---------- soft edge light around the bar ---------- */
+.nl-rim {
+  --nl-x: 14%;
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background:
+    radial-gradient(200px 80px at var(--nl-x) 0%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 70%),
+    radial-gradient(200px 80px at calc(100% - var(--nl-x)) 100%, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.36), rgba(255, 255, 255, 0.07) 45%, rgba(255, 255, 255, 0.05) 55%, rgba(255, 255, 255, 0.24));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+}
+nav.nl-hover .nl-rim { transition: --nl-x 0.25s ease-out; }
+
+/* gentle light under the pointer (desktop) */
+.nl-light {
+  --nl-px: 50%;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(200px 80px at var(--nl-px) 50%, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0) 70%);
+  transition: opacity 0.4s ease;
+}
+nav.nl-hover .nl-light { opacity: 1; }
+
+.nl-menu-rim { display: none; }
+
+/* ---------- light mode (shared) ---------- */
+body.light-mode .nl-bubble {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.6));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.95), inset 0 1px 0 #fff, 0 6px 14px -8px rgba(31, 122, 168, 0.4);
+}
+body.light-mode .nl-rim {
+  background:
+    radial-gradient(200px 80px at var(--nl-x) 0%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 70%),
+    radial-gradient(200px 80px at calc(100% - var(--nl-x)) 100%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(8, 15, 27, 0.07) 45%, rgba(8, 15, 27, 0.05) 55%, rgba(255, 255, 255, 0.75));
+}
+body.light-mode .nl-light { background: radial-gradient(200px 80px at var(--nl-px) 50%, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 70%); }
+
+/* ============================================================
+   DESKTOP (901px and wider)
+   ============================================================ */
+@media (min-width: 901px) {
+  nav ul { position: relative; gap: 0.2rem; flex-wrap: nowrap; align-items: center; }
+  nav ul li { margin-left: 0; }
+  nav ul li.theme-toggle-item { margin-left: 14px; }
+
+  nav ul li a.nav-link {
+    padding: 9px 17px;
+    font-size: 15px;
+    letter-spacing: 0.01em;
+    color: rgba(255, 255, 255, 0.74);
+    transition: color 0.3s ease;
+  }
+  nav ul li a.nav-link:hover { color: #fff; }
+  nav ul li a.nav-link.active { color: #fff !important; }
+
+  nav ul li a.nav-link::after,
+  nav ul li a.nav-link.active::after { display: none; }
+  nav ul li a.nav-link::before {
+    content: '';
+    position: absolute;
+    inset: 3px 0;
+    z-index: -1;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0);
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+    transition: background 0.3s ease;
+  }
+  nav ul li a.nav-link:hover::before { background: rgba(255, 255, 255, 0.07); }
+  nav ul.nl-ready li a.nav-link.active::before { display: none; }
+  nav ul:not(.nl-ready) li a.nav-link.active::before {
+    inset: 3px 0; border: 0; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.17);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  }
+
+  body.light-mode nav ul li a.nav-link,
+  body.light-mode nav ul li a.nav-link:hover,
+  body.light-mode nav ul li a.nav-link.active { color: #0b1626 !important; }
+  body.light-mode nav ul li a.nav-link { opacity: 0.72; }
+  body.light-mode nav ul li a.nav-link:hover,
+  body.light-mode nav ul li a.nav-link.active { opacity: 1; }
+  body.light-mode nav ul li a.nav-link:hover::before { background: rgba(8, 15, 27, 0.05); }
+  body.light-mode nav ul:not(.nl-ready) li a.nav-link.active::before { background: rgba(255, 255, 255, 0.92); box-shadow: inset 0 1px 0 #fff; }
+}
+
+/* ============================================================
+   PHONE / TABLET (900px and narrower): the dropdown menu
+   ============================================================ */
+@media (max-width: 900px) {
+  .nl-light { display: none; }
+  .nl-bubble { border-radius: 22px; }
+  nav ul.nl-ready li a.nav-link.active { background: transparent; }
+
+  /* one soft glint that sweeps across the card when it opens */
+  .nl-menu-rim {
+    --nl-x: -20%;
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border-radius: 30px;
+    padding: 1px;
+    pointer-events: none;
+    opacity: 0;
+    background:
+      radial-gradient(170px 70px at var(--nl-x) 0%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 70%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.05) 45%, rgba(255, 255, 255, 0.04) 55%, rgba(255, 255, 255, 0.2));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+  }
+  nav ul.active .nl-menu-rim { opacity: 1; animation: nlSweep 1.3s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s both; }
+  @keyframes nlSweep { from { --nl-x: -15%; } to { --nl-x: 70%; } }
+
+  /* the light-mode card is white, so the bubble is a soft azure glass */
+  body.light-mode .nl-bubble {
+    background: linear-gradient(180deg, rgba(50, 157, 210, 0.17), rgba(50, 157, 210, 0.09));
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.9), inset 0 1px 0 #fff, 0 6px 14px -8px rgba(31, 122, 168, 0.4);
+  }
+  body.light-mode .nl-menu-rim {
+    background:
+      radial-gradient(170px 70px at var(--nl-x) 0%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 70%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(8, 15, 27, 0.07) 45%, rgba(8, 15, 27, 0.05) 55%, rgba(255, 255, 255, 0.75));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nl-menu-rim { animation: none !important; }
+  .nl-bubble { transition: opacity 0.2s ease; }
+}

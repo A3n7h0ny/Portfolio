@@ -1,0 +1,174 @@
+/* ============================================================
+   contact-ios.css — contact section: layout + glass cards
+   Load AFTER home.css. No HTML changes needed.
+   ============================================================ */
+
+/* ---------- headline block: everything centred ---------- */
+.contact-lead { text-align: center; }
+.contact-lead-note {
+  font-size: clamp(2.4rem, 6.2vw, 4.6rem);
+  line-height: 0.98;
+  margin: 0.4rem 0 1.2rem;
+}
+.contact-lead-note::first-line { color: rgba(255, 255, 255, 0.5); }
+body.light-mode .contact-lead-note::first-line { color: rgba(8, 15, 27, 0.45); }
+.contact-lead .section-subtitle { margin-bottom: 48px; }
+
+/* ---------- two equal columns, same height ---------- */
+.contact-container {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  align-items: stretch;
+  gap: 22px;
+  max-width: 1020px;
+  margin: 0 auto;
+}
+.contact-info, .contact-form { max-width: none; min-width: 0; width: 100%; }
+.contact-info { display: flex; flex-direction: column; gap: 22px; }
+.contact-info .info-card { margin: 0; }
+.contact-info .info-card:last-child { flex: 1; display: flex; flex-direction: column; }
+.contact-form, .contact-form .form-card { height: 100%; }
+
+/* ---------- glass cards ---------- */
+.info-card, .form-card {
+  position: relative;
+  padding: 26px;
+  border-radius: 30px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.045));
+  border: 0;
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+          backdrop-filter: blur(24px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: none;
+}
+.info-card:hover, .form-card:hover { transform: none; }
+.info-card::before, .form-card::before { display: none; }
+/* glass rim (the ::after is free on these cards) */
+.info-card::after, .form-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(145deg, rgba(255,255,255,.5), rgba(255,255,255,.1) 30%, rgba(255,255,255,.05) 68%, rgba(255,255,255,.38));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+}
+
+/* card headings become small grouped-list labels */
+.info-card h3 {
+  margin: 0 0 14px 6px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+.info-card h3 i { display: none; }
+
+/* ---------- contact rows: one grouped list ---------- */
+.contact-detail {
+  gap: 14px;
+  margin: 0;
+  padding: 17px 14px;
+  border-radius: 18px;
+  background: none;
+  transition: background 0.2s ease;
+}
+.contact-detail + .contact-detail { border-top: 1px solid rgba(255, 255, 255, 0.09); border-top-left-radius: 0; border-top-right-radius: 0; }
+.contact-detail:hover  { background: rgba(255, 255, 255, 0.07); transform: none; }
+.contact-detail:active { background: rgba(255, 255, 255, 0.12); }
+.contact-detail i { display: none; }
+.contact-detail span { font-size: 1rem; color: #fff; overflow-wrap: anywhere; }
+
+/* ---------- socials: glass buttons with their icons, filling the card ---------- */
+.social-links { margin: auto 0 0; padding-top: 6px; gap: 12px; justify-content: space-between; }
+.social-link {
+  flex: 1;
+  width: auto;
+  max-width: 76px;
+  height: 52px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: transform 0.35s cubic-bezier(0.32, 1.35, 0.5, 1), background 0.2s ease, border-color 0.2s ease;
+}
+.social-link:hover  { transform: translateY(-3px); }
+.social-link:active { transform: scale(0.94); }
+
+/* ---------- form ---------- */
+.form-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: min-content;
+  align-content: start;
+  gap: 14px;
+  padding: 28px;
+}
+.form-card .form-group { margin: 0; }
+.form-card .form-group:nth-child(n+3) { grid-column: 1 / -1; }
+.form-card .submit-btn { grid-column: 1 / -1; margin-top: 6px; }
+
+.form-input {
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 16px;                          /* stops iOS zooming on focus */
+  letter-spacing: -0.005em;
+}
+.form-input::placeholder { color: rgba(255, 255, 255, 0.45); }
+.form-input:focus {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #329dd2;
+  box-shadow: 0 0 0 4px rgba(50, 157, 210, 0.22);
+}
+textarea.form-input { min-height: 150px; }
+
+.submit-btn {
+  height: 56px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font-size: 1.02rem;
+  letter-spacing: -0.01em;
+  background: linear-gradient(180deg, #ff6a4a, #ff4c2b);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 10px 26px -8px rgba(255, 76, 43, 0.6);
+  transition: transform 0.35s cubic-bezier(0.32, 1.35, 0.5, 1), filter 0.2s ease;
+}
+.submit-btn:hover  { transform: translateY(-2px); filter: brightness(1.06); }
+.submit-btn:active { transform: scale(0.97); }
+
+/* ---------- light mode ---------- */
+body.light-mode .info-card,
+body.light-mode .form-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.55));
+  box-shadow: 0 24px 50px -24px rgba(31, 122, 168, 0.3), inset 0 1px 0 #fff;
+}
+body.light-mode .info-card::after,
+body.light-mode .form-card::after {
+  background: linear-gradient(145deg, #fff, rgba(8,15,27,.08) 35%, rgba(8,15,27,.06) 65%, rgba(255,255,255,.95));
+}
+body.light-mode .info-card h3 { color: rgba(8, 15, 27, 0.5); }
+body.light-mode .contact-detail { background: none; }
+body.light-mode .contact-detail + .contact-detail { border-top-color: rgba(8, 15, 27, 0.09); }
+body.light-mode .contact-detail:hover  { background: rgba(8, 15, 27, 0.05); }
+body.light-mode .contact-detail span { color: #0b1626; }
+body.light-mode .social-link { background: rgba(255, 255, 255, 0.7); border: 1px solid rgba(8, 15, 27, 0.1); color: #0b1626; }
+body.light-mode .form-input { background: rgba(255, 255, 255, 0.7); border: 1px solid rgba(8, 15, 27, 0.12); color: #0b1626; }
+body.light-mode .form-input::placeholder { color: rgba(8, 15, 27, 0.42); }
+body.light-mode .form-input:focus { background: #fff; border-color: #1f7aa8; box-shadow: 0 0 0 4px rgba(50, 157, 210, 0.2); }
+body.light-mode .submit-btn { background: linear-gradient(180deg, #ff6a4a, #ff4c2b); color: #fff; }
+
+/* ---------- tablet / phone ---------- */
+@media (max-width: 900px) {
+  .contact-container { grid-template-columns: minmax(0, 1fr); max-width: 560px; }
+  .contact-form, .contact-form .form-card { height: auto; }
+}
+@media (max-width: 560px) {
+  .info-card, .form-card { padding: 20px; border-radius: 26px; }
+  .form-card { grid-template-columns: 1fr; }
+  .form-card .form-group:nth-child(n) { grid-column: 1 / -1; }
+  .contact-lead .section-subtitle { margin-bottom: 36px; }
+}

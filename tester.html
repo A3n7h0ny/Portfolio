@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skills Bubble Cloud — with Python cluster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&family=Oxanium:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root{
+  --ink:#080f1b;
+  --azure:#329dd2; --azure-light:#6bbce5; --azure-deep:#1f7aa8;
+  --verm:#ff4c2b; --verm-light:#ff7a52; --verm-deep:#d93a1b;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--ink);color:#fff;font-size:16px}
+body{
+  min-height:100vh;
+  font-family:'Inter',sans-serif;
+  background:
+    radial-gradient(1200px 800px at 20% 10%, #0e2b47 0%, transparent 55%),
+    radial-gradient(900px 700px at 85% 80%, #1a1030 0%, transparent 60%),
+    conic-gradient(from 90deg at 40% 40%, #0e2b47, #0a1a2e 20%, #000 40%, #080f1b 60%, #0c2a47 80%, #0e2b47);
+  background-attachment: fixed;
+  overflow-x:hidden;
+}
+.demo-header{text-align:center;padding:3rem 1rem 1rem}
+.demo-header h1{
+  font-family:'Oxanium',sans-serif;
+  font-size:clamp(1.6rem,3vw,2.2rem);
+  font-weight:700;letter-spacing:-.02em;
+}
+.demo-header h1 span{
+  background:linear-gradient(90deg,#ff4c2b,#ff7a52,#d93a1b,#ff4c2b);
+  background-size:400% 400%;
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:gradMove 4s linear infinite;
+}
+.demo-header p{color:rgba(255,255,255,0.55);font-size:.9rem;margin-top:.5rem}
+@keyframes gradMove{0%{background-position:0% 50%}100%{background-position:400% 50%}}
+
+.Skills-section{
+  position:relative;
+  padding:2rem 5vw 5rem;
+  isolation:isolate;
+  overflow:hidden;
+}
+.Skills-section::before{
+  content:'TECH STACK.';
+  position:absolute;
+  right:-10px; top:-10px;
+  font-family:'Space Grotesk','Oxanium',sans-serif;
+  font-weight:700;font-style:normal;
+  font-size:clamp(80px,13vw,180px);
+  line-height:.78;letter-spacing:-.095em;
+  color:rgba(255,255,255,0.02);
+  pointer-events:none;white-space:nowrap;z-index:-1;
+}
+
+/* taller cloud because we added a cluster */
+.skills-cloud{
+  position:relative;
+  max-width:1050px;
+  margin:2rem auto;
+  min-height:820px;
+  padding:0 0.5rem;
+}
+
+/* ============================================================
+   BUBBLE BASE — original .skill material
+   ============================================================ */
+.skill-bubble,
+.sub-bubble{
+  position:absolute;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  background:
+    radial-gradient(120% 120% at 20% 15%, rgba(255,255,255,0.103), rgba(255,255,255,0) 40%),
+    linear-gradient(to bottom right, rgba(255,255,255,0.199), rgba(77,77,77,0.01));
+  border:1px solid rgba(255,255,255,0.3);
+  border-bottom:1px solid rgba(255,255,255,0.15);
+  border-right:1.5px solid rgba(124,124,124,0.377);
+  box-shadow:inset 0 1.2px 0 rgba(255,255,255,0.685);
+  border-radius:50%;
+  aspect-ratio:1 / 1;
+  width: var(--w, 170px);
+  padding: 0.9rem;
+  overflow: hidden;
+  cursor:pointer;
+  transition: transform .25s ease, background .25s ease;
+  animation: bubbleFloat 7s ease-in-out infinite;
+}
+
+@keyframes bubbleFloat{
+  0%,100%{translate:0 0}
+  50%{translate:0 -8px}
+}
+.skill-bubble:nth-child(2n),
+.sub-bubble:nth-child(2n){animation-delay:-1.4s}
+.skill-bubble:nth-child(3n),
+.sub-bubble:nth-child(3n){animation-delay:-2.9s}
+.skill-bubble:nth-child(4n),
+.sub-bubble:nth-child(4n){animation-delay:-.8s}
+.skill-bubble:nth-child(5n),
+.sub-bubble:nth-child(5n){animation-delay:-3.7s}
+
+/* ============================================================
+   MAIN SKILL BUBBLES
+   ============================================================ */
+.skill-bubble{
+  left:var(--x,0);
+  top:var(--y,0);
+  z-index:2;
+}
+.skill-bubble-logo{width:2.5rem;height:2.5rem;filter:none;flex-shrink:0}
+.skill-bubble--strong .skill-bubble-logo{width:2.9rem;height:2.9rem}
+.skill-bubble-logos{display:flex;gap:.3rem;justify-content:center}
+.skill-bubble-name{
+  font-family:'Oxanium',sans-serif;
+  font-weight:700;
+  font-size:.92rem;
+  letter-spacing:.02em;
+  color:#fff;
+  margin-top:.3rem;
+  line-height:1.1;
+  max-width:90%;
+}
+.skill-level{
+  display:inline-block;
+  margin-top:.35rem;
+  padding:.1rem .55rem;
+  border-radius:999px;
+  font-size:.6rem;
+  font-weight:600;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+}
+.skill-level--strong{background:rgba(107,188,229,0.22);color:var(--azure-light);border:1px solid rgba(107,188,229,0.55)}
+.skill-level--solid{background:transparent;color:var(--azure-light);border:1px solid rgba(107,188,229,0.5)}
+.skill-level--learning{background:rgba(255,76,43,0.18);color:var(--verm-light);border:1px solid rgba(255,76,43,0.55)}
+
+/* ============================================================
+   SUB SKILL BUBBLES
+   ============================================================ */
+.sub-bubble{
+  left:var(--x,0);
+  top:var(--y,0);
+  width: var(--w, 86px);
+  padding: 0.35rem;
+  font-size:.62rem;
+  line-height:1.15;
+  color:rgba(255,255,255,0.82);
+  z-index:1;
+}
+
+/* ============================================================
+   ✦ GROUP HOVER — same blue as original .skill:hover ✦
+   ============================================================ */
+.skill-bubble:hover,
+.sub-bubble:hover{
+  transform: translateY(-5px);
+  background: rgba(50,157,210,0.3);
+  z-index:10;
+}
+.skills-cloud.is-related .is-related:not(:hover){
+  background: rgba(50,157,210,0.3);
+  background-image:
+    radial-gradient(120% 120% at 20% 15%, rgba(255,255,255,0.08), rgba(255,255,255,0) 40%),
+    linear-gradient(to bottom right, rgba(50,157,210,0.3), rgba(50,157,210,0.3));
+  animation-play-state: paused;
+}
+
+/* ============================================================
+   AVAILABILITY
+   ============================================================ */
+.availability{margin:2.5rem auto 0;text-align:center}
+.availability p{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-size:.85rem;color:rgba(255,255,255,0.55);
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  padding:.5rem 1rem;border-radius:40px;
+  backdrop-filter:blur(4px);
+}
+.availability i{color:#10b981;font-size:.7rem}
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+@media (max-width: 900px){
+  .skills-cloud{min-height:660px;margin:1.5rem auto}
+  .skill-bubble{width:calc(var(--w,170px) * 0.78)}
+  .sub-bubble{width:calc(var(--w,86px) * 0.8);font-size:.54rem}
+  .skill-bubble-logo{width:1.9rem;height:1.9rem}
+  .skill-bubble--strong .skill-bubble-logo{width:2.2rem;height:2.2rem}
+  .skill-bubble-name{font-size:.78rem}
+  .skill-level{font-size:.52rem;padding:.08rem .42rem}
+}
+@media (max-width: 560px){
+  .skills-cloud{min-height:580px}
+  .skill-bubble{width:calc(var(--w,170px) * 0.62);padding:.5rem}
+  .sub-bubble{width:calc(var(--w,86px) * 0.66);font-size:.46rem;padding:.2rem}
+  .skill-bubble-logo{width:1.5rem;height:1.5rem}
+  .skill-bubble--strong .skill-bubble-logo{width:1.75rem;height:1.75rem}
+  .skill-bubble-name{font-size:.62rem;margin-top:.18rem}
+  .skill-level{font-size:.45rem;padding:.06rem .34rem;margin-top:.2rem}
+}
+</style>
+</head>
+<body>
+
+<!-- SVG sprite — Python added -->
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <!-- Python official mark -->
+  <symbol id="logo-python" viewBox="0 0 128 128">
+    <linearGradient id="py-a" x1="70.252" x2="170.659" y1="1237.476" y2="1151.846" gradientTransform="matrix(.563 0 0 -.568 -29.215 707.817)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5A9FD4"/><stop offset="1" stop-color="#306998"/>
+    </linearGradient>
+    <linearGradient id="py-b" x1="209.474" x2="173.62" y1="1098.811" y2="1149.537" gradientTransform="matrix(.563 0 0 -.568 -29.215 707.817)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFD43B"/><stop offset="1" stop-color="#FFE873"/>
+    </linearGradient>
+    <path fill="url(#py-a)" d="M63.391 1.988c-4.222.02-8.252.379-11.8 1.007-10.45 1.846-12.346 5.71-12.346 12.837v9.411h24.693v3.137H29.977c-7.176 0-13.46 4.313-15.426 12.521-2.268 9.405-2.368 15.275 0 25.096 1.755 7.311 5.947 12.519 12.124 12.519h8.491V67.234c0-8.151 7.051-15.34 15.426-15.34h24.665c6.866 0 12.346-5.654 12.346-12.548V15.833c0-6.693-5.646-11.72-12.346-12.837-4.244-.706-8.645-1.027-12.866-1.008zM50.037 9.557c2.55 0 4.634 2.117 4.634 4.721 0 2.593-2.083 4.69-4.634 4.69-2.56 0-4.633-2.097-4.633-4.69-.001-2.604 2.073-4.721 4.633-4.721z" transform="translate(0 10.26)"/>
+    <path fill="url(#py-b)" d="M91.682 28.38v10.966c0 8.5-7.208 15.655-15.426 15.655H51.591c-6.756 0-12.346 5.783-12.346 12.549v23.515c0 6.691 5.818 10.628 12.346 12.547 7.816 2.297 15.312 2.713 24.665 0 6.216-1.801 12.346-5.423 12.346-12.547v-9.412H63.938v-3.138h37.012c7.176 0 9.852-5.005 12.348-12.519 2.578-7.735 2.467-15.174 0-25.096-1.774-7.145-5.161-12.521-12.348-12.521h-9.268zM77.809 87.927c2.561 0 4.634 2.097 4.634 4.692 0 2.602-2.074 4.719-4.634 4.719-2.55 0-4.633-2.117-4.633-4.719 0-2.595 2.083-4.692 4.633-4.692z" transform="translate(0 10.26)"/>
+  </symbol>
+  <symbol id="logo-java" viewBox="0 0 128 128"><path fill="#0074BD" d="M47.617 98.12s-4.767 2.774 3.397 3.71c9.892 1.13 14.947.968 25.845-1.092 0 0 2.871 1.795 6.873 3.351-24.439 10.47-55.308-.607-36.115-5.969z"/><path fill="#EA2D2E" d="M69.802 61.271c6.025 6.935-1.58 13.17-1.58 13.17s15.289-7.891 8.269-17.777c-6.559-9.215-11.587-13.792 15.635-29.58 0 .001-42.731 10.67-22.324 34.187z"/><path fill="#0074BD" d="M102.123 108.229s3.529 2.91-3.888 5.159c-14.102 4.272-58.706 5.56-71.094.171-4.451-1.938 3.899-4.625 6.526-5.192 2.739-.593 4.303-.485 4.303-.485-4.953-3.487-32.013 6.85-13.743 9.815 49.821 8.076 90.817-3.637 77.896-9.468z"/></symbol>
+  <symbol id="logo-cplusplus" viewBox="0 0 128 128"><path fill="#00599c" d="M118.766 95.82c.89-1.543 1.441-3.28 1.441-4.843V36.78c0-1.558-.55-3.297-1.441-4.84l-55.32 31.94Z"/><path fill="#004482" d="m68.36 126.586 46.933-27.094c1.352-.781 2.582-2.129 3.473-3.672l-55.32-31.94L8.12 95.82c.89 1.543 2.121 2.89 3.473 3.672l46.933 27.094c2.703 1.562 7.13 1.562 9.832 0Z"/><path fill="#659ad2" d="M118.766 31.941c-.891-1.546-2.121-2.894-3.473-3.671L68.359 1.172c-2.703-1.563-7.129-1.563-9.832 0L11.594 28.27C8.89 29.828 6.68 33.66 6.68 36.78v54.196c0 1.562.55 3.3 1.441 4.843L63.445 63.88Z"/><path fill="#fff" d="M63.445 26.035c-20.867 0-37.843 16.977-37.843 37.844s16.976 37.844 37.843 37.844c13.465 0 26.024-7.247 32.77-18.91L79.84 73.335c-3.38 5.84-9.66 9.465-16.395 9.465-10.433 0-18.922-8.488-18.922-18.922 0-10.434 8.49-18.922 18.922-18.922 6.73 0 13.017 3.629 16.39 9.465l16.38-9.477c-6.75-11.664-19.305-18.91-32.77-18.91z"/></symbol>
+  <symbol id="logo-mysql" viewBox="0 0 128 128"><path fill="#00618A" d="M117.688 98.242c-6.973-.191-12.297.461-16.852 2.379-1.293.547-3.355.559-3.566 2.18.711.746.82 1.859 1.387 2.777 1.086 1.754 2.922 4.113 4.559 5.352 1.789 1.348 3.633 2.793 5.551 3.961 3.414 2.082 7.223 3.27 10.504 5.352 1.938 1.23 3.859 2.777 5.75 4.164.934.684 1.563 1.75 2.773 2.18v-.195c-.637-.812-.801-1.93-1.387-2.777l-2.578-2.578c-2.52-3.344-5.719-6.281-9.117-8.719-2.711-1.949-8.781-4.578-9.91-7.73l-.199-.199c1.922-.219 4.172-.914 5.949-1.391 2.98-.797 5.645-.59 8.719-1.387l4.164-1.187v-.793c-1.555-1.594-2.664-3.707-4.359-5.152-4.441-3.781-9.285-7.555-14.273-10.703-2.766-1.746-6.184-2.883-9.117-4.363-.988-.496-2.719-.758-3.371-1.586-1.539-1.961-2.379-4.449-3.566-6.738-2.488-4.793-4.93-10.023-7.137-15.066-1.504-3.437-2.484-6.828-4.359-9.91-9-14.797-18.687-23.73-33.695-32.508-3.195-1.867-7.039-2.605-11.102-3.57l-6.543-.395c-1.332-.555-2.715-2.184-3.965-2.977C16.977 3.52 4.223-3.312.539 5.672-1.785 11.34 4.016 16.871 6.09 19.746c1.457 2.012 3.32 4.273 4.359 6.539.688 1.492.805 2.984 1.391 4.559 1.438 3.883 2.695 8.109 4.559 11.695.941 1.816 1.98 3.727 3.172 5.352.727.996 1.98 1.438 2.18 2.973-1.227 1.715-1.297 4.375-1.984 6.543-3.098 9.77-1.926 21.91 2.578 29.137 1.383 2.223 4.641 6.98 9.117 5.156 3.918-1.598 3.043-6.539 4.164-10.902.254-.988.098-1.715.594-2.379v.199l3.57 7.133c2.641 4.254 7.324 8.699 11.297 11.699 2.059 1.555 3.68 4.242 6.344 5.152v-.199h-.199c-.516-.805-1.324-1.137-1.98-1.781-1.551-1.523-3.277-3.414-4.559-5.156-3.613-4.902-6.805-10.27-9.711-15.855-1.391-2.668-2.598-5.609-3.77-8.324-.453-1.047-.445-2.633-1.387-3.172-1.281 1.988-3.172 3.598-4.164 5.945-1.582 3.754-1.789 8.336-2.375 13.082-.348.125-.195.039-.398.199-2.762-.668-3.73-3.508-4.758-5.949-2.594-6.164-3.078-16.09-.793-23.191.59-1.836 3.262-7.617 2.18-9.316-.516-1.691-2.219-2.672-3.172-3.965-1.18-1.598-2.355-3.703-3.172-5.551-2.125-4.805-3.113-10.203-5.352-15.062-1.07-2.324-2.875-4.676-4.359-6.738-1.645-2.289-3.484-3.977-4.758-6.742-.453-.984-1.066-2.559-.398-3.566.215-.684.516-.969 1.191-1.191 1.148-.887 4.352.297 5.547.793 3.18 1.32 5.832 2.578 8.527 4.363 1.289.855 2.598 2.512 4.16 2.973h1.785c2.789.641 5.914.195 8.523.988 4.609 1.402 8.738 3.582 12.488 5.949 11.422 7.215 20.766 17.48 27.156 29.734 1.027 1.973 1.473 3.852 2.379 5.945 1.824 4.219 4.125 8.559 5.941 12.688 1.816 4.113 3.582 8.27 6.148 11.695 1.348 1.801 6.551 2.766 8.918 3.766 1.66.699 4.379 1.43 5.949 2.379 3 1.809 5.906 3.965 8.723 5.945 1.402.992 5.73 3.168 5.945 4.957z"/></symbol>
+  <symbol id="logo-html5" viewBox="0 0 128 128"><path fill="#E44D26" d="M19.037 113.876L9.032 1.661h109.936l-10.016 112.198-45.019 12.48z"/><path fill="#F16529" d="M64 116.8l36.378-10.086 8.559-95.878H64z"/><path fill="#EBEBEB" d="M64 52.455H45.788L44.53 38.361H64V24.599H29.489l.33 3.692 3.382 37.927H64zm0 35.743l-.061.017-15.327-4.14-.979-10.975H33.816l1.928 21.609 28.193 7.826.063-.017z"/><path fill="#fff" d="M63.952 52.455v13.763h16.947l-1.597 17.849-15.35 4.143v14.319l28.215-7.82.207-2.325 3.234-36.233.335-3.696h-3.708zm0-27.856v13.762h33.244l.276-3.092.628-6.978.329-3.692z"/></symbol>
+  <symbol id="logo-css3" viewBox="0 0 128 128"><path fill="#1572B6" d="M18.814 114.123L8.76 1.352h110.48l-10.064 112.754-45.243 12.543-45.119-12.526z"/><path fill="#33A9DC" d="M64.001 117.062l36.559-10.136 8.601-96.354h-45.16v106.49z"/><path fill="#fff" d="M64.001 51.429h18.302l1.264-14.163H64.001V23.435h34.682l-.332 3.711-3.4 38.114h-30.95V51.429z"/><path fill="#EBEBEB" d="M64.083 87.349l-.061.018-15.403-4.159-.985-11.031H33.752l1.937 21.717 28.331 7.863.063-.018v-14.39z"/><path fill="#fff" d="M81.127 64.675l-1.666 18.522-15.426 4.164v14.39l28.354-7.858.208-2.337 2.406-26.881H81.127z"/><path fill="#EBEBEB" d="M64.048 23.435v13.831H30.64l-.277-3.108-.63-7.012-.331-3.711h34.646zm-.047 27.996v13.831H48.792l-.277-3.108-.631-7.012-.33-3.711h16.447z"/></symbol>
+  <symbol id="logo-javascript" viewBox="0 0 128 128"><path fill="#F0DB4F" d="M1.408 1.408h125.184v125.185H1.408z"/><path fill="#323330" d="M116.347 96.736c-.917-5.711-4.641-10.508-15.672-14.981-3.832-1.761-8.104-3.022-9.377-5.926-.452-1.69-.512-2.642-.226-3.665.821-3.32 4.784-4.355 7.925-3.403 2.023.678 3.938 2.237 5.093 4.724 5.402-3.498 5.391-3.475 9.163-5.879-1.381-2.141-2.118-3.129-3.022-4.045-3.249-3.629-7.676-5.498-14.756-5.355l-3.688.477c-3.534.893-6.902 2.748-8.877 5.235-5.926 6.724-4.236 18.492 2.975 23.335 7.104 5.332 17.54 6.545 18.873 11.531 1.297 6.104-4.486 8.08-10.234 7.378-4.236-.881-6.592-3.034-9.139-6.949-4.688 2.713-4.688 2.713-9.508 5.485 1.143 2.499 2.344 3.63 4.26 5.795 9.068 9.198 31.76 8.746 35.83-5.176.165-.478 1.261-3.666.38-8.581zM69.462 58.943H57.753l-.048 30.272c0 6.438.333 12.34-.714 14.149-1.713 3.558-6.152 3.117-8.175 2.427-2.059-1.012-3.106-2.451-4.319-4.485-.333-.584-.583-1.036-.667-1.071l-9.52 5.83c1.583 3.249 3.915 6.069 6.902 7.901 4.462 2.678 10.459 3.499 16.731 2.059 4.082-1.189 7.604-3.652 9.448-7.401 2.666-4.915 2.094-10.864 2.07-17.444.06-10.735.001-21.468.001-32.237z"/></symbol>
+  <symbol id="logo-figma" viewBox="0 0 128 128"><path fill="#0acf83" d="M45.5 129c11.9 0 21.5-9.6 21.5-21.5V86H45.5C33.6 86 24 95.6 24 107.5S33.6 129 45.5 129zm0 0"/><path fill="#a259ff" d="M24 64.5C24 52.6 33.6 43 45.5 43H67v43H45.5C33.6 86 24 76.4 24 64.5zm0 0"/><path fill="#f24e1e" d="M24 21.5C24 9.6 33.6 0 45.5 0H67v43H45.5C33.6 43 24 33.4 24 21.5zm0 0"/><path fill="#ff7262" d="M67 0h21.5C100.4 0 110 9.6 110 21.5S100.4 43 88.5 43H67zm0 0"/><path fill="#1abcfe" d="M110 64.5c0 11.9-9.6 21.5-21.5 21.5S67 76.4 67 64.5 76.6 43 88.5 43 110 52.6 110 64.5zm0 0"/></symbol>
+</svg>
+
+<header class="demo-header">
+  <h1>My <span>Skills</span></h1>
+  <p>Python cluster added — hover any bubble to light up its family</p>
+</header>
+
+<section class="Skills-section">
+  <div class="skills-cloud" id="skillsCloud" aria-label="Skills cloud">
+
+    <!-- ============ MAIN BUBBLES (7 total) ============ -->
+
+    <!-- HTML/CSS — STRONG, top-left, biggest -->
+    <div class="skill-bubble skill-bubble--strong" data-group="htmlcss" style="--x:2%; --y:2%; --w:200px;">
+      <div class="skill-bubble-logos">
+        <svg class="skill-bubble-logo" aria-hidden="true"><use href="#logo-html5"/></svg>
+        <svg class="skill-bubble-logo" aria-hidden="true"><use href="#logo-css3"/></svg>
+      </div>
+      <span class="skill-bubble-name">HTML / CSS</span>
+      <span class="skill-level skill-level--strong">Strong</span>
+    </div>
+
+    <!-- UI/UX — STRONG, upper-right -->
+    <div class="skill-bubble skill-bubble--strong" data-group="uiux" style="--x:76%; --y:0%; --w:175px;">
+      <svg class="skill-bubble-logo" aria-hidden="true"><use href="#logo-figma"/></svg>
+      <span class="skill-bubble-name">UI / UX</span>
+      <span class="skill-level skill-level--strong">Strong</span>
+    </div>
+
+    <!-- PYTHON — STRONG, centre-top (where you know it well) -->
+    <div class="skill-bubble skill-bubble--strong" data-group="python" style="--x:42%; --y:20%; --w:195px;">
+      <svg class="skill-bubble-logo" aria-hidden="true"><use href="#logo-python"/></svg>
+      <span class="skill-bubble-name">Python</span>
+      <span class="skill-level skill-level--strong">Strong</span>
+    </div>
+
+    <!-- Java — SOLID, mid-left -->
+    <div class="skill-bubble skill-bubble--solid" data-group="java" style="--x:12%; --y:44%; --w:165px;">
+      <svg class="skill-bubble-logo" aria-hidden="true"><use href="#logo-java"/></svg>
+      <span class="skill-bubble-name">Java</span>
+      <span class="skill-level skill-level--solid">Solid</span>
+    </div>
+
+    <!-- SQL — SOLID, centre -->
+    <div class="skill-bubble skill-bubble--solid" data-group="sql" style="--x:46%; --y:56%; --w:150px;">
+      <svg class="skill-bubble-logo" aria-hidden="true"><use href="#logo-mysql"/></svg>
+      <span class="skill-bubble-name">SQL</span>
+      <span class="skill-level skill-level--solid">Solid</span>
+    </div>
+
+    <!-- JavaScript — LEARNING, lower-right -->
+    <div class="skill-bubble skill-bubble--learning" data-group="js" style="--x:78%; --y:52%; --w:140px;">
+      <svg class="skill-bubble-logo" aria-hidden="true"><use href="#logo-javascript"/></svg>
+      <span class="skill-bubble-name">JavaScript</span>
+      <span class="skill-level skill-level--learning">Learning</span>
+    </div>
+
+    <!-- C++ — LEARNING, lower-left, smaller than Python -->
+    <div class="skill-bubble skill-bubble--learning" data-group="cpp" style="--x:0%; --y:82%; --w:130px;">
+      <svg class="skill-bubble-logo" aria-hidden="true"><use href="#logo-cplusplus"/></svg>
+      <span class="skill-bubble-name">C++</span>
+      <span class="skill-level skill-level--learning">Learning</span>
+    </div>
+
+    <!-- ============ SUB BUBBLES ============ -->
+
+    <!-- HTML/CSS satellites -->
+    <div class="sub-bubble" data-parent="htmlcss" style="--x:26%; --y:0%;  --w:82px;">Responsive</div>
+    <div class="sub-bubble" data-parent="htmlcss" style="--x:30%; --y:13%; --w:78px;">Animations</div>
+    <div class="sub-bubble" data-parent="htmlcss" style="--x:19%; --y:20%; --w:80px;">Front-end</div>
+
+    <!-- UI/UX satellites -->
+    <div class="sub-bubble" data-parent="uiux" style="--x:92%; --y:2%;  --w:78px;">Figma</div>
+    <div class="sub-bubble" data-parent="uiux" style="--x:94%; --y:16%; --w:84px;">Web design</div>
+    <div class="sub-bubble" data-parent="uiux" style="--x:87%; --y:24%; --w:74px;">Layout</div>
+
+    <!-- PYTHON satellites — OOP, Flet, REST APIs, JSON -->
+    <div class="sub-bubble" data-parent="python" style="--x:64%; --y:20%; --w:78px;">OOP</div>
+    <div class="sub-bubble" data-parent="python" style="--x:58%; --y:38%; --w:88px;">Flet apps</div>
+    <div class="sub-bubble" data-parent="python" style="--x:31%; --y:44%; --w:86px;">REST APIs</div>
+    <div class="sub-bubble" data-parent="python" style="--x:38%; --y:8%; --w:80px;">JSON</div>
+
+    <!-- Java satellites (OOP removed — it now belongs to Python) -->
+    <div class="sub-bubble" data-parent="java" style="--x:4%;  --y:40%; --w:74px;">Swing</div>
+    <div class="sub-bubble" data-parent="java" style="--x:6%;  --y:58%; --w:88px;">Desktop apps</div>
+
+    <!-- SQL satellites -->
+    <div class="sub-bubble" data-parent="sql" style="--x:38%; --y:70%; --w:74px;">Queries</div>
+    <div class="sub-bubble" data-parent="sql" style="--x:46%; --y:44%; --w:88px;">DB design</div>
+
+    <!-- JavaScript satellites -->
+    <div class="sub-bubble sub-bubble--learning" data-parent="js" style="--x:64%; --y:62%; --w:66px;">DOM</div>
+    <div class="sub-bubble sub-bubble--learning" data-parent="js" style="--x:84%; --y:70%; --w:82px;">Interactive UI</div>
+
+    <!-- C++ satellites -->
+    <div class="sub-bubble sub-bubble--learning" data-parent="cpp" style="--x:12%; --y:92%; --w:76px;">Coursework</div>
+
+  </div>
+
+  <div class="availability">
+    <p><i class="fas fa-check-circle"></i> Available for internships and junior developer roles</p>
+  </div>
+</section>
+
+<script>
+(function(){
+  const cloud = document.getElementById('skillsCloud');
+  const bubbles = cloud.querySelectorAll('[data-group], [data-parent]');
+
+  function groupOf(el){ return el.dataset.group || el.dataset.parent; }
+
+  function activate(group){
+    cloud.classList.add('is-related');
+    bubbles.forEach(b => {
+      if (groupOf(b) === group) b.classList.add('is-related');
+    });
+  }
+
+  function deactivate(){
+    cloud.classList.remove('is-related');
+    bubbles.forEach(b => b.classList.remove('is-related'));
+  }
+
+  bubbles.forEach(b => {
+    const group = groupOf(b);
+    if (!group) return;
+    b.addEventListener('mouseenter', () => activate(group));
+    b.addEventListener('mouseleave', deactivate);
+    b.addEventListener('focus',      () => activate(group));
+    b.addEventListener('blur',       deactivate);
+    b.addEventListener('touchstart', e => {
+      e.preventDefault();
+      activate(group);
+    }, {passive:false});
+    b.addEventListener('touchend', () => setTimeout(deactivate, 600));
+  });
+})();
+</script>
+</body>
+</html>

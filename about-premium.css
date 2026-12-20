@@ -1,0 +1,188 @@
+/* ============================================================
+   about-premium.css — About section, editorial layout
+   Load AFTER home.css INSTEAD of about-ios.css. No HTML changes.
+   No cards: big type, hairlines and white space.
+   ============================================================ */
+
+.me {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 3.5rem 2rem 1rem;
+  display: grid;
+  align-items: center;
+  justify-items: stretch;
+  text-align: left;
+}
+
+/* ---------- strip the card look off the text + stats blocks ---------- */
+.me .div1,
+.me .div3,
+body.light-mode .me .div1,
+body.light-mode .me .div3 {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+          backdrop-filter: none;
+  padding: 0;
+  overflow: visible;
+  transition: none;
+  display: block;
+}
+.me .div1:hover,
+.me .div3:hover { transform: none; }
+.me .div1::after,
+.me .div3::after { display: none; }
+
+/* ---------- small section labels (replace the big headings) ---------- */
+.me .div1 h1 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 1.6rem;
+  padding: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.me .div1 h1::before { content: ''; width: 32px; height: 1px; background: currentColor; opacity: 0.55; }
+.me .div1 h1 .animation {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: #6bbce5;
+  animation: none;
+}
+body.light-mode .me .div1 h1 .animation { color: #1f7aa8; }
+
+/* "Quick Stats" stays for screen readers, hidden visually: the numbers speak for themselves */
+.me .div3 h1 {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- the statement: large type that fades towards the end ---------- */
+.me .div1 p {
+  margin: 0;
+  max-width: 31em;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: clamp(1.2rem, 1.9vw, 1.55rem);
+  font-weight: 500;
+  line-height: 1.42;
+  letter-spacing: -0.022em;
+  text-align: left;
+  background: linear-gradient(180deg, #ffffff 0%, #ffffff 38%, rgba(255, 255, 255, 0.45) 100%);
+  -webkit-background-clip: text;
+          background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+body.light-mode .me .div1 p {
+  background: linear-gradient(180deg, #0b1626 0%, #0b1626 38%, rgba(11, 22, 38, 0.5) 100%);
+  -webkit-background-clip: text;
+          background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ---------- stats: one wide row of big numbers ---------- */
+.me .div3 { padding-top: 2.4rem; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+body.light-mode .me .div3 { border-top-color: rgba(8, 15, 27, 0.14); }
+
+.stats-section {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+}
+.stat {
+  width: auto;
+  padding: 0 2rem;
+  border-radius: 0;
+  background: none;
+  border: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+  text-align: left;
+}
+.stat:first-child { border-left: 0; padding-left: 0; }
+body.light-mode .stat { background: none; border: 0; border-left: 1px solid rgba(8, 15, 27, 0.14); }
+body.light-mode .stat:first-child { border-left: 0; }
+
+.stat-number {
+  margin: 0 0 0.7rem;
+  font-family: 'Oxanium', sans-serif;
+  font-size: clamp(2.8rem, 6vw, 4.8rem);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+.stat-number::after {
+  font-size: 0.36em;
+  font-weight: 400;
+  margin-left: 0.14em;
+  vertical-align: top;
+  position: relative;
+  top: 0.35em;
+  opacity: 0.55;
+}
+body.light-mode .stat-number { color: #0b1626; }
+.stat-label {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+body.light-mode .stat-label { color: rgba(8, 15, 27, 0.55); }
+
+/* terminal line: just a quiet line of text */
+.mini-code-ticker {
+  margin-top: 2.2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.ticker-line { font-size: 0.85rem; opacity: 0.75; }
+body.light-mode .mini-code-ticker { background: none; border: 0; }
+
+/* ---------- desktop layout ---------- */
+@media (min-width: 901px) {
+  .me {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+    grid-template-areas:
+      "text    portrait"
+      "stats   stats";
+    column-gap: 6vw;
+    row-gap: 4.5rem;
+  }
+  .me .div1 { grid-area: text; }
+  .me .div2 { grid-area: portrait; justify-self: center; }
+  .me .div3 { grid-area: stats; }
+}
+
+/* ---------- tablet / phone ---------- */
+@media (max-width: 900px) {
+  .me {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "text" "portrait" "stats";
+    max-width: 640px;
+    padding: 2.5rem 1.5rem 1rem;
+    gap: 3rem;
+  }
+  .me .div1 { grid-area: text; }
+  .me .div2 { grid-area: portrait; justify-self: center; }
+  .me .div3 { grid-area: stats; }
+  .me .div1 p { font-size: 1.22rem; }
+  .stats-section { grid-template-columns: 1fr 1fr; row-gap: 2.2rem; }
+  .stat:nth-child(odd)  { border-left: 0; padding-left: 0; }
+  .stat:nth-child(even) { padding-left: 1.6rem; }
+}

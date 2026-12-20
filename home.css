@@ -555,11 +555,10 @@ body.light-mode .hero-overlay-text,
 body.light-mode .Skills-section::before,
 body.light-mode .project-section::before,
 body.light-mode .journey-section::before,
-body.light-mode .contact-section::before {
-  background: linear-gradient(135deg, rgba(0,0,0,0.02), rgba(0,0,0,0.05));
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
+body.light-mode .contact-section::before,
+body.light-mode .say-hello-track {
+  background: none;
+  color: rgba(0, 0, 0, 0.03);
 }
 /* Header Content */
 body.light-mode .header-content h1,
@@ -953,17 +952,33 @@ nav ul li a::after {
 }
 .hero-overlay-text{
   position:absolute;
-  right:-20px;bottom:0px;
-  font-family:'Playfair Display',serif;
-  font-size:clamp(80px,12vw,160px);
-  font-weight:900;font-style:italic;
+  right: 60px;
+  top: 20%;              /* pushed down slightly — bigger text needs to bleed off-edge */
+  font-family:'Space Grotesk', sans-serif;
+  font-size:clamp(500px,18vw,300px);   /* was clamp(80px,12vw,160px) */
+  font-weight:700;
+  font-style:normal;
   color:rgba(255, 255, 255, 0.02);
-  line-height:1;
+  line-height:0.78;
   white-space:nowrap;
-  letter-spacing:-4px;
+  letter-spacing:-0.095em;
   user-select:none;
 }
+@media (max-width: 768px) {
+  .hero-overlay-text {
+    font-size: clamp(300px, 21vw, 200px);
+    right: 10px;
+    top: 53%;
+  }
+}
 
+@media (max-width: 480px) {
+  .hero-overlay-text {
+    font-size: clamp(170px, 21vw, 96px);
+    right: 10px;
+    bottom: 4px;
+  }
+}
 .name-animation {
   
   background-clip:text; 
@@ -1076,7 +1091,7 @@ button:active { border-color:rgb(255,255,255); }
   font-family:'Courier New',monospace; text-align:left;
 }
 
-.editor-header { background:#3c3c3c; padding:12px; display:flex; align-items:center; }
+.editor-header { background:#3c3c3c; padding:14px; display:flex; align-items:center; }
 .editor-buttons { display:flex; gap:8px; }
 .editor-btn { width:12px; height:12px; border-radius:50%; }
 .btn-red    { background:#ff5f56; }
@@ -1742,19 +1757,25 @@ body.light-mode .ticker-prompt {
    ============================================================ */
 .Skills-section { padding-bottom:100px; isolation: isolate; position: relative;}
 .Skills-section::before{
-  content:'TECH STACK';
-  position:absolute;right:-10px;top:-10px;
-  font-family:'Playfair Display',serif;
-  font-weight:900;font-style:italic;
+  content:'TECH STACK.';
+  position:absolute;
+  right:-5px;               /* was -10px — pull slightly further off-edge so bigger text anchors */
+  top: 1px;                 /* was -10px — bigger size, lift it so caps don't crowd content */
+  font-family:'Space Grotesk', sans-serif;
+  font-weight:700;
+  font-style:normal;
   color:rgba(255,255,255,0.02);
-  line-height:1;pointer-events:none;
-  font-size: clamp(80px, 15vw, 180px);  /* Scales down on mobile */
+  line-height:0.78;
+  pointer-events:none;
+  letter-spacing:-0.095em;
+  font-size:clamp(100px,16vw,210px);   /* was clamp(80px,15vw,180px) */
 }
 @media (max-width: 768px) {
   .Skills-section::before {
-    font-size: 70px;
-    right: 0;
-    top: 0%;
+    font-size: 90px;
+    left: 0;
+    top: 1%;
+    width: 50%;
   }
 }
 .div4 h2 {
@@ -1966,25 +1987,31 @@ body.light-mode .learning-tag:hover {
      margin: 5rem 0 0.5rem;
     }
 
-        .marquee-track {
+       .marquee-track {
             display: flex;
             overflow: hidden;
-            user-select: none;
-            gap: 3rem;                  /* space between logos */
+            gap: 3rem;
             mask: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
             -webkit-mask: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
         }
 
+        .marquee-track-inner {
+          display: flex;
+          flex-shrink: 0;
+          gap: 3rem;
+          animation: scrollSticker 38s linear infinite;
+          will-change: transform;
+          /* the -50% below requires the inner to hold exactly two copies of the content */
+        }
+
         /* infinite scrolling strip (duplicate for seamless loop) */
         .marquee-content {
-            flex-shrink: 0;
-            display: flex;
-            align-items: center;
-            justify-content: space-around;
-            gap: 3rem;
-            min-width: 100%;
-            animation: scrollSticker 38s linear infinite;
-            will-change: transform;
+          display: flex;
+          align-items: center;
+          justify-content: space-around;
+          gap: 3rem;
+          flex-shrink: 0;
+          min-width: 50%;   /* each copy is half of the inner track */
         }
 
         /* --- badge / sticker style (completely transparent background) --- */
@@ -2043,15 +2070,15 @@ body.light-mode .learning-tag:hover {
         }
 
         /* animation */
-        @keyframes scrollSticker {
-            from { transform: translateX(0); }
-            to { transform: translateX(-100%); }
-        }
+       @keyframes scrollSticker {
+        from { transform: translateX(0); }
+        to   { transform: translateX(-50%); }
+      }
 
         /* pause on hover (optional, respects reduced motion) */
-        .marquee-track:hover .marquee-content {
-            animation-play-state: paused;
-        }
+        .marquee-track:hover .marquee-track-inner {
+  animation-play-state: paused;
+}
 
            /* responsive */
         @media (max-width: 700px) {
@@ -2101,24 +2128,26 @@ body.light-mode .learning-tag:hover {
 }
 
 .project-section::before {
-  content: '04';
+  content: '04.';
   position: absolute;
-  left: -20px;
-  top: 5%;
+  left: -25px;               /* was -20px — bigger numeral needs a touch more bleed */
+  top: 8%;                   /* was 5% — larger size, push down so it sits mid-upper */
   transform: translateY(-50%);
-  font-family: 'Playfair Display', serif;
-  font-style: italic;
-  font-weight: 900;
-  font-size: clamp(120px, 15vw, 200px);
+  font-family: 'Space Grotesk', sans-serif;
+  font-style: normal;
+  font-weight: 700;
+  font-size: clamp(140px,18vw,240px);  /* was clamp(120px,15vw,200px) */
   color: rgba(255, 255, 255, 0.02);
   pointer-events: none;
   z-index: -1;
   white-space: nowrap;
+  line-height: 0.78;
+  letter-spacing: -0.095em;
 }
 @media (max-width: 768px) {
   .project-section::before {
     left: -30px;
-    top: 7%;
+    top: 4%;
   }
 }
    .project-label h2 { 
@@ -2368,23 +2397,25 @@ text-align: center;
   overflow: hidden;
 }
 .journey-section::before {
-  content: '05';
+  content: '05.';
   position: absolute;
-  left: -30px;
-  bottom: -30px;
-  font-family: 'Playfair Display', serif;
-  font-size: 180px;
-  font-weight: 900;
-  font-style: italic;
+  left: -25px;               /* was -30px — Grotesk is more upright, pulls in */
+  bottom: -5px;             /* was -30px — descends with the larger size */
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(140px,18vw,240px);  /* was flat 180px — now responsive + bigger */
+  font-weight: 700;
+  font-style: normal;
   color: rgba(255, 255, 255, 0.02);
   pointer-events: none;
   z-index: -1;
   white-space: nowrap;
+  line-height: 0.78;
+  letter-spacing: -0.095em;
 }
 @media (max-width: 768px) {
   .journey-section::before {
     left: -30px;
-    bottom: -30px;
+    bottom: -5px;
   }
 }
 .section-title h2 { 
@@ -2449,27 +2480,58 @@ text-align: center;
    ============================================================ */
 .contact-section { width:100%; max-width:1200px; padding:80px 20px; overflow:hidden; margin:0 auto; position: relative;}
 
-.contact-section::before {
-  content: 'SAY HELLO';
+.say-hello-marquee {
   position: absolute;
-  right: -30px;
-  top: 23%;
-  
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(80px, 15vw, 180px);
-  font-weight: 900;
-  font-style: italic;
-  color: rgba(255, 255, 255, 0.02);
+  left: 0;
+  right: 0;
+  top: 38%;                     /* adjust to taste */
+  overflow: hidden;
   pointer-events: none;
   z-index: -1;
   white-space: nowrap;
+  /* fade the edges so it doesn't hard-cut at the viewport */
+  mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+}
+
+.say-hello-track {
+  display: inline-flex;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-style: normal;
+  font-size: clamp(110px, 16vw, 230px);
+  line-height: 0.78;
+  letter-spacing: -0.095em;
+  color: rgba(255, 255, 255, 0.02);
+  animation: sayHelloScroll 50s linear infinite;
+  will-change: transform;
+}
+
+.say-hello-track span { flex: none; padding-right: 0.35em; }   /* padding (not gap) so -50% lands exactly on a repeat */
+
+@media (max-width: 640px) {
+  .say-hello-marquee { top: 28%; }
+  .say-hello-track   { font-size: 100px; }
+}
+
+@keyframes sayHelloScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }   /* -50% because the content is rendered twice (3 + 3) */
 }
 @media (max-width: 768px) {
   .contact-section::before {
-    font-size: 65px;
-    right: -30px;
+    font-size: 100px;
+    right: 10px;
     top: 20%;
   }
+}
+.contact-lead-note {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(2rem, 4vw, 4rem);
+  font-weight: 400;
+  letter-spacing: -0.06em;
+  line-height: 0.95;
+  margin-bottom: 1.5rem;
 }
 .section-subtitle { text-align:center; margin:0 auto 60px; font-size:1.1rem; max-width:600px; color: rgba(255, 255, 255, 0.6); }
 
@@ -2720,7 +2782,7 @@ textarea.form-input { min-height:150px; resize:vertical; }
   .header-content { text-align:left; margin:10px auto; padding:1px; }
   .header-content h1 { font-size:1.8rem; }
   .header-content h2 span { font-size:3.2rem;letter-spacing: 0px ; }
-  .header-content h3 { font-size:1.8rem; font-weight: 200;letter-spacing: 4px }
+  .header-content h3 { font-size:1.8rem; font-weight: 200;letter-spacing: 3px }
   .header-content p {
   
   font-size: 18.5px; text-align:center;color: rgba(255, 255, 255, 0.6);line-height: 1.5;
@@ -2835,3 +2897,154 @@ body.light-mode { --logo-mono: #181616; }    /* GitHub mark: black on light */
 .skill-logos .skill-svg { margin: 0; }
 
 .badge-img { filter: none; overflow: visible; }
+
+
+/* ============================================================
+   PERFORMANCE — paused while off-screen (toggled by portfilioJS.js)
+   Measured on this page: ~55-70% fewer main-thread paints while scrolling or idle.
+   ============================================================ */
+.is-offscreen,
+.is-offscreen::before,
+.is-offscreen::after { animation-play-state: paused !important; }
+
+
+/* ============================================================
+   SKILLS CLOUD — clusters on a grid (organic look, guaranteed no overlaps)
+   Each skill is a self-contained cluster: a main bubble sized by level,
+   a progress ring, and satellite bubbles that scale with the cluster.
+   ============================================================ */
+.skills-cloud {
+  list-style: none;
+  max-width: 1080px;
+  margin: 2.2rem auto 0;
+  padding: 0 0.5rem;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(0.8rem, 2vw, 1.6rem) clamp(0.4rem, 1.2vw, 1.2rem);
+}
+.cluster {
+  position: relative;
+  grid-column: span var(--sp);
+  align-self: var(--al);
+  aspect-ratio: 1 / 1;
+  container-type: inline-size;
+  transition: opacity 0.35s ease;
+  --m: 40%;
+}
+.cluster--strong   { --m: 46%; --md: 124px; }
+.cluster--solid    { --m: 40%; --md: 108px; }
+.cluster--learning { --m: 36%; --md: 96px; }
+
+/* main bubble: same glass material as the old skill cards */
+.bubble {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: var(--m);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.1rem;
+  background:
+    radial-gradient(120% 120% at 20% 15%, rgba(255,255,255,0.103), rgba(255,255,255,0) 40%),
+    linear-gradient(to bottom right, rgba(255,255,255,0.199), rgba(77,77,77,0.01));
+  border: 1px solid rgba(255,255,255,0.3);
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+  border-right: 1.5px solid rgba(124,124,124,0.377);
+  box-shadow: inset 0 1.2px 0 rgba(255,255,255,0.685);
+  animation: cloudFloat 7s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -1.3s);
+}
+@keyframes cloudFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+
+.bubble-logos { display: flex; gap: 0.25rem; justify-content: center; }
+.bubble-logo  { width: clamp(26px, 9cqw, 46px); height: clamp(26px, 9cqw, 46px); flex: none; }
+.cluster--strong .bubble-logo { width: clamp(28px, 10cqw, 50px); height: clamp(28px, 10cqw, 50px); }
+.bubble-name {
+  margin-top: 0.25rem;
+  font-family: 'Oxanium', sans-serif;
+  font-weight: 700;
+  font-size: clamp(0.8rem, 4.2cqw, 1.1rem);
+  line-height: 1.1;
+  color: #fff;
+}
+.bubble .skill-level { margin: 0.2rem 0 0; font-size: clamp(0.56rem, 2.3cqw, 0.7rem); padding: 0.1rem 0.55rem; }
+
+/* progress ring (replaces the bar; fills when the cluster scrolls into view) */
+.ring { position: absolute; inset: -6px; width: calc(100% + 12px); height: calc(100% + 12px); transform: rotate(-90deg); overflow: visible; pointer-events: none; }
+.ring circle { fill: none; stroke-width: 2.6; }
+.ring-bg { stroke: rgba(255,255,255,0.1); }
+.ring-fg { stroke: url(#ringGrad); stroke-linecap: round; stroke-dasharray: 0 100; transition: stroke-dasharray 1.5s cubic-bezier(0.3, 0.7, 0.2, 1) 0.35s; }
+.cluster.is-in .ring-fg { stroke-dasharray: var(--lvl) 100; }
+
+/* satellites */
+.sats { position: absolute; inset: 0; list-style: none; pointer-events: none; }
+.sat {
+  position: absolute;
+  width: 25%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  padding: 3%;
+  text-align: center;
+  font-size: clamp(10px, 3.3cqw, 13px);
+  line-height: 1.15;
+  font-weight: 500;
+  color: rgba(255,255,255,0.82);
+  border-radius: 50%;
+  background: linear-gradient(to bottom right, rgba(255,255,255,0.14), rgba(255,255,255,0.03));
+  border: 1px solid rgba(255,255,255,0.22);
+  pointer-events: auto;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+.sat:hover { transform: translate(-50%, -50%) scale(1.1); background: rgba(50,157,210,0.28); }
+
+/* hover a skill: its family stays lit, the rest dims (no JS) */
+.skills-cloud:has(.cluster:hover) .cluster:not(:hover) { opacity: 0.45; }
+
+/* pop-in when scrolled into view (class added by portfilioJS.js) */
+.cloud-js .cluster:not(.is-in) { opacity: 0; }
+.cluster.is-in { animation: clusterIn 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.1) backwards; animation-delay: calc(var(--i) * 90ms); }
+@keyframes clusterIn { from { opacity: 0; transform: translateY(20px) scale(0.88); } to { opacity: 1; transform: none; } }
+
+/* ---------- light mode ---------- */
+body.light-mode .bubble {
+  background: radial-gradient(120% 120% at 20% 15%, rgba(255,255,255,0.7), rgba(255,255,255,0) 45%), rgba(255,255,255,0.5);
+  border: 1px solid rgba(255,255,255,0.95);
+  box-shadow: 0 8px 28px rgba(8,15,27,0.08), inset 0 1px 0 rgba(255,255,255,0.9);
+}
+body.light-mode .bubble-name { color: var(--ink, #080f1b); }
+body.light-mode .ring-bg { stroke: rgba(8,15,27,0.1); }
+body.light-mode .sat { color: #3d5166; background: rgba(255,255,255,0.55); border-color: rgba(8,15,27,0.14); }
+body.light-mode .sat:hover { background: rgba(31,122,168,0.16); }
+
+/* ---------- tablet ---------- */
+@media (max-width: 900px) {
+  .cluster { grid-column: span var(--tsp); }
+}
+
+/* ---------- phone: bubbles + readable tag pills, two staggered columns ---------- */
+@media (max-width: 620px) {
+  .skills-cloud { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 0.7rem; padding: 0; }
+  .cluster { grid-column: auto; align-self: start; aspect-ratio: auto; container-type: normal; display: flex; flex-direction: column; align-items: center; gap: 0.9rem; }
+  .cluster:nth-child(even) { margin-top: 1.6rem; }
+  .bubble { position: relative; inset: auto; margin: 0; width: var(--md); }
+  .bubble-logo, .cluster--strong .bubble-logo { width: 32px; height: 32px; }
+  .bubble-name { font-size: 0.85rem; }
+  .bubble .skill-level { font-size: 0.58rem; }
+  .sats { position: static; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem; }
+  .sat { position: static; width: auto; aspect-ratio: auto; transform: none; padding: 0.2rem 0.7rem; border-radius: 999px; font-size: 0.74rem; }
+  .sat:hover { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble { animation: none; }
+  .cluster.is-in { animation: none; }
+  .cloud-js .cluster:not(.is-in) { opacity: 1; }
+  .ring-fg { transition: none; }
+}

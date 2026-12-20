@@ -1,0 +1,177 @@
+/* ============================================================
+   contact-premium.css — contact section, editorial
+   Load AFTER home.css INSTEAD of contact-ios.css. No HTML changes.
+   One big statement, your details as a clean list, an underline form.
+   ============================================================ */
+
+/* ---------- the statement ---------- */
+.contact-lead {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  text-align: left;
+}
+.contact-lead-note {
+  margin: 0.5rem 0 1.4rem;
+  font-size: clamp(2.3rem, 9vw, 7.2rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+.contact-lead-note::first-line { color: rgba(255, 255, 255, 0.42); }
+body.light-mode .contact-lead-note::first-line { color: rgba(8, 15, 27, 0.4); }
+.contact-lead .section-subtitle {
+  max-width: 32em;
+  margin: 0 0 3.5rem;
+  text-align: left;
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  line-height: 1.6;
+}
+
+/* ---------- two columns under a hairline ---------- */
+.contact-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem 0;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(2.5rem, 7vw, 6rem);
+  align-items: start;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+body.light-mode .contact-container { border-top-color: rgba(8, 15, 27, 0.14); }
+.contact-info, .contact-form { max-width: none; width: 100%; min-width: 0; }
+.contact-info { display: flex; flex-direction: column; gap: 3rem; }
+
+/* no cards */
+.info-card, .form-card,
+body.light-mode .info-card, body.light-mode .form-card {
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+          backdrop-filter: none;
+  transition: none;
+}
+.info-card:hover, .form-card:hover { transform: none; }
+.info-card::before, .info-card::after, .form-card::before, .form-card::after { display: none; }
+
+/* small labels */
+.info-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 1.2rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #6bbce5;
+}
+.info-card h3::before { content: ''; width: 32px; height: 1px; background: currentColor; opacity: 0.55; }
+.info-card h3 i { display: none; }
+body.light-mode .info-card h3 { color: #1f7aa8; }
+
+/* ---------- your details: a clean list ---------- */
+.contact-detail,
+body.light-mode .contact-detail {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 1.1rem 0;
+  background: none;
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0;
+  transition: none;
+}
+.contact-detail:last-of-type { border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+body.light-mode .contact-detail { border-top-color: rgba(8, 15, 27, 0.12); }
+body.light-mode .contact-detail:last-of-type { border-bottom: 1px solid rgba(8, 15, 27, 0.12); }
+.contact-detail:hover { background: none; transform: none; }
+.contact-detail i { display: none; }
+.contact-detail span {
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #fff;
+  overflow-wrap: anywhere;
+  transition: color 0.2s ease, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+body.light-mode .contact-detail span { color: #0b1626; }
+
+/* the email is the hero of this list */
+.contact-detail:first-of-type span { font-size: clamp(1.25rem, 2.5vw, 2rem); font-weight: 600; letter-spacing: -0.025em; }
+
+/* clickable rows get an arrow that nudges on hover */
+.contact-detail:not(:last-of-type) { cursor: pointer; }
+.contact-detail:not(:last-of-type) span::after { content: '\2197'; margin-left: 0.5em; color: #6bbce5; opacity: 0.8; display: inline-block; transition: transform 0.3s ease; }
+.contact-detail:not(:last-of-type):hover span { color: #6bbce5; }
+.contact-detail:not(:last-of-type):hover span::after { transform: translate(3px, -3px); }
+body.light-mode .contact-detail:not(:last-of-type):hover span { color: #1f7aa8; }
+
+/* ---------- socials: simple outlined circles ---------- */
+.social-links { gap: 12px; justify-content: flex-start; }
+.social-link,
+body.light-mode .social-link {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  max-width: none;
+  border-radius: 50%;
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #fff;
+  transition: background 0.2s ease, transform 0.35s cubic-bezier(0.32, 1.35, 0.5, 1);
+}
+body.light-mode .social-link { border-color: rgba(8, 15, 27, 0.2); color: #0b1626; }
+.social-link:hover { background: rgba(255, 255, 255, 0.1); transform: translateY(-3px); }
+body.light-mode .social-link:hover { background: rgba(8, 15, 27, 0.06); }
+.social-link:active { transform: scale(0.94); }
+
+/* ---------- form: underlines only ---------- */
+.form-card { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem 2rem; }
+.form-card .form-group { margin: 0; }
+.form-card .form-group:nth-child(n+3) { grid-column: 1 / -1; }
+
+.form-input,
+body.light-mode .form-input {
+  width: 100%;
+  padding: 1.1rem 0;
+  font-size: 1.05rem;
+  letter-spacing: -0.005em;
+  color: #fff;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 0;
+  box-shadow: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+body.light-mode .form-input { color: #0b1626; border-bottom-color: rgba(8, 15, 27, 0.25); }
+.form-input::placeholder { color: rgba(255, 255, 255, 0.45); }
+body.light-mode .form-input::placeholder { color: rgba(8, 15, 27, 0.45); }
+.form-input:focus,
+body.light-mode .form-input:focus {
+  background: none;
+  border-bottom-color: #6bbce5;
+  box-shadow: 0 1px 0 0 #6bbce5;
+  outline: none;
+}
+body.light-mode .form-input:focus { border-bottom-color: #1f7aa8; box-shadow: 0 1px 0 0 #1f7aa8; }
+textarea.form-input { min-height: 150px; resize: vertical; }
+
+/* send button: your orange, as a capsule */
+.form-card .submit-btn { grid-column: 1 / -1; margin-top: 1.6rem; height: 56px; border-radius: 999px; }
+
+/* ---------- phone ---------- */
+@media (max-width: 860px) {
+  .contact-container { grid-template-columns: minmax(0, 1fr); padding-top: 2.5rem; gap: 3.2rem; }
+  .contact-lead .section-subtitle { margin-bottom: 2.5rem; }
+}
+@media (max-width: 520px) {
+  .form-card { grid-template-columns: 1fr; }
+  .form-card .form-group:nth-child(n) { grid-column: 1 / -1; }
+}

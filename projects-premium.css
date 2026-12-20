@@ -1,0 +1,172 @@
+/* ============================================================
+   projects-premium.css — projects as large editorial rows
+   Load AFTER home.css INSTEAD of projects-ios.css. No HTML changes.
+   Big screenshot on one side, text on the other, alternating.
+   Your original button style is kept.
+   ============================================================ */
+
+/* category labels: small line + label, left aligned */
+.carousel-category {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 1100px;
+  margin: 5rem auto 0;
+  padding: 0 1.5rem;
+  text-align: left;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+.carousel-category::before { content: ''; width: 32px; height: 1px; background: currentColor; opacity: 0.55; }
+body.light-mode .carousel-category { color: rgba(8, 15, 27, 0.5); }
+
+/* no carousel any more: arrows, dots and the scroll hint go away */
+.carousel-header, .carousel-footer { display: none; }
+
+.carousel-container { max-width: 1100px; padding: 1rem 1.5rem 0; }
+.carousel-track {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(4.5rem, 9vw, 7.5rem);
+  overflow: visible;
+  scroll-snap-type: none;
+  padding: 2.5rem 0 1rem;
+  counter-reset: proj;
+}
+
+/* ---------- one project = one row ---------- */
+.project-card,
+body.light-mode .project-card {
+  counter-increment: proj;
+  flex: none;
+  width: 100%;
+  scroll-snap-align: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  grid-template-rows: 1fr auto auto auto auto 1fr;
+  column-gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+          backdrop-filter: none;
+  transition: none;
+  transform: none;
+}
+.project-card:hover { transform: none; }
+.project-card::before, .project-card::after { display: none; }
+
+.project-card:nth-child(even),
+body.light-mode .project-card:nth-child(even) { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
+
+.card-picture   { grid-column: 1; grid-row: 1 / -1; }
+.card-title     { grid-column: 2; grid-row: 2; }
+.lang-tools     { grid-column: 2; grid-row: 3; }
+.card-description { grid-column: 2; grid-row: 4; }
+.button-group   { grid-column: 2; grid-row: 5; }
+.project-card:nth-child(even) .card-picture { grid-column: 2; }
+.project-card:nth-child(even) .card-title,
+.project-card:nth-child(even) .lang-tools,
+.project-card:nth-child(even) .card-description,
+.project-card:nth-child(even) .button-group { grid-column: 1; }
+
+/* the screenshot */
+.card-picture {
+  height: auto;
+  aspect-ratio: 16 / 10;
+  margin: 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 40px 80px -44px rgba(0, 0, 0, 0.6);
+}
+.card-picture img { transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.project-card:hover .card-picture img { transform: scale(1.035); }
+body.light-mode .card-picture { border-color: rgba(8, 15, 27, 0.1); box-shadow: 0 40px 70px -44px rgba(31, 122, 168, 0.5); }
+
+/* number + title */
+.card-title {
+  margin: 0 0 1.1rem;
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  background: none;
+  -webkit-text-fill-color: #fff;
+  color: #fff;
+}
+.card-title::before {
+  content: counter(proj, decimal-leading-zero);
+  display: block;
+  margin-bottom: 1rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  -webkit-text-fill-color: #6bbce5;
+  color: #6bbce5;
+}
+body.light-mode .card-title { -webkit-text-fill-color: #0b1626; color: #0b1626; }
+body.light-mode .card-title::before { -webkit-text-fill-color: #1f7aa8; color: #1f7aa8; }
+
+/* tags: quiet outlines */
+.lang-tools { margin: 0 0 1.4rem; gap: 8px; }
+.chip {
+  padding: 6px 12px;
+  font-size: 0.76rem;
+  color: rgba(255, 255, 255, 0.75);
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+.chip i { color: #8cc7e8; }
+body.light-mode .chip { color: #12415c; background: none; border: 1px solid rgba(8, 15, 27, 0.16); }
+body.light-mode .chip i { color: #1f7aa8; }
+
+/* description: plain text */
+.card-description,
+body.light-mode .card-description {
+  margin: 0 0 1.8rem;
+  max-width: 30em;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  font-size: clamp(1rem, 1.25vw, 1.12rem);
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.7);
+}
+body.light-mode .card-description { color: rgba(8, 15, 27, 0.72); }
+
+/* buttons keep your original look; only their size follows the new layout */
+.button-group { margin-top: 0; justify-content: flex-start; gap: 12px; }
+.btn { flex: 0 0 auto; padding: 0.85rem 1.7rem; margin-bottom: 0; }
+
+/* ---------- tablet / phone: image on top, text below ---------- */
+@media (max-width: 860px) {
+  .carousel-category { margin-top: 3.5rem; }
+  .carousel-container { padding: 0.5rem 1.25rem 0; }
+  .carousel-track { gap: 4rem; padding-top: 1.8rem; }
+  .project-card,
+  .project-card:nth-child(even),
+  body.light-mode .project-card,
+  body.light-mode .project-card:nth-child(even) { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
+  .card-picture,
+  .project-card:nth-child(even) .card-picture { grid-column: 1; grid-row: 1; margin-bottom: 1.6rem; }
+  .card-title, .lang-tools, .card-description, .button-group,
+  .project-card:nth-child(even) .card-title,
+  .project-card:nth-child(even) .lang-tools,
+  .project-card:nth-child(even) .card-description,
+  .project-card:nth-child(even) .button-group { grid-column: 1; }
+  .card-title { grid-row: 2; }
+  .lang-tools { grid-row: 3; }
+  .card-description { grid-row: 4; }
+  .button-group { grid-row: 5; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-picture img { transition: none; }
+}

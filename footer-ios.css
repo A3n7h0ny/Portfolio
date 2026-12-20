@@ -1,0 +1,93 @@
+/* ============================================================
+   footer-ios.css — footer in the same glass style as the rest
+   Load AFTER home.css. No HTML changes needed.
+   ============================================================ */
+
+.footer {
+  padding-top: 64px;
+  background: linear-gradient(180deg, rgba(8, 15, 27, 0) 0%, rgba(8, 15, 27, 0.72) 38%, #050a13 100%);
+  overflow: hidden;
+}
+
+.footer-content h3 { margin: 0 0 6px; }
+
+/* tagline + label */
+.footer .footer-content p {
+  font-size: clamp(0.95rem, 2.4vw, 1.1rem);
+  font-weight: 400;
+  letter-spacing: -0.005em;
+  color: rgba(255, 255, 255, 0.74);
+  padding: 4px 20px;
+}
+.footer .footer-content p + p {
+  margin-top: 1.4rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+/* socials: one glass capsule, round buttons inside */
+.socials {
+  gap: 4px;
+  margin: 0.9rem 0 2.8rem;
+  padding: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+          backdrop-filter: blur(20px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.socials li { margin: 0; }
+.socials a {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  color: #fff;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.35s cubic-bezier(0.32, 1.35, 0.5, 1), background 0.2s ease;
+}
+.socials a i { font-size: 1.25rem; }
+.socials a:hover  { background: rgba(255, 255, 255, 0.14); transform: translateY(-2px) scale(1.07); }
+.socials a:active { transform: scale(0.92); }
+.socials a:focus-visible { outline: 2px solid #6bbce5; outline-offset: 2px; }
+
+/* copyright: a hairline instead of a black block */
+.footer-bottom {
+  background: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  padding: 18px 20px calc(18px + env(safe-area-inset-bottom, 0px));
+}
+.footer-bottom p {
+  font-size: 0.82rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* ---------- light mode: soft azure instead of grey ---------- */
+body.light-mode .footer {
+  background: linear-gradient(180deg, rgba(214, 232, 245, 0) 0%, rgba(214, 232, 245, 0.85) 40%, #c7dff0 100%);
+}
+body.light-mode .footer .footer-content p        { color: rgba(8, 15, 27, 0.74); }
+body.light-mode .footer .footer-content p + p    { color: rgba(8, 15, 27, 0.45); }
+body.light-mode .socials {
+  background: rgba(255, 255, 255, 0.62);
+  border-color: rgba(8, 15, 27, 0.1);
+  box-shadow: inset 0 1px 0 #fff;
+}
+body.light-mode .socials a       { color: #0b1626; }
+body.light-mode .socials a:hover { background: rgba(8, 15, 27, 0.07); }
+body.light-mode .footer-bottom   { background: none; border-top-color: rgba(8, 15, 27, 0.1); }
+body.light-mode .footer .footer-bottom p { color: rgba(8, 15, 27, 0.6); }
+
+@media (max-width: 480px) {
+  .socials a { width: 44px; height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .socials a { transition-duration: 0.01ms !important; }
+}

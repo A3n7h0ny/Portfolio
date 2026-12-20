@@ -832,3 +832,58 @@ if (statsSectionForTicker && tickerElement) {
   tickerObserver.observe(statsSectionForTicker);
 }
 }); // end DOMContentLoaded
+
+
+// ============================================================
+// PERFORMANCE: pause infinite CSS animations while off-screen
+// (gradient text, marquees, pulses, rings...). They resume the
+// moment the element comes back into view (150px early).
+// ============================================================
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => e.target.classList.toggle('is-offscreen', !e.isIntersecting));
+  }, { rootMargin: '150px 0px' });
+
+  const isInfinite = (cs) => cs.animationName !== 'none' && cs.animationIterationCount.indexOf('infinite') !== -1;
+
+  function scan() {
+    document.body.querySelectorAll('*').forEach((el) => {
+      if (el.dataset && el.dataset.animWatched) return;
+      const cs = getComputedStyle(el);
+      if (cs.position === 'fixed') return;                 // nav, chat widget, cursor: always on screen
+      if (isInfinite(cs) || isInfinite(getComputedStyle(el, '::before')) || isInfinite(getComputedStyle(el, '::after'))) {
+        if (el.dataset) el.dataset.animWatched = '1';
+        io.observe(el);
+      }
+    });
+  }
+
+  function start() {
+    if (window.requestIdleCallback) window.requestIdleCallback(scan, { timeout: 2000 });
+    else setTimeout(scan, 300);
+  }
+  if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+
+  // light/dark mode swaps in different animated styles, so look again after a toggle
+  document.addEventListener('click', (e) => {
+    if (e.target.closest && e.target.closest('#theme-toggle')) setTimeout(scan, 400);
+  });
+})();
+
+
+// ============================================================
+// SKILLS CLOUD: pop each cluster in (and fill its ring) when it scrolls into view
+// ============================================================
+(function () {
+  const items = [...document.querySelectorAll('.skills-cloud .cluster')];
+  if (!items.length) return;
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) { items.forEach((c) => c.classList.add('is-in')); return; }
+  document.documentElement.classList.add('cloud-js');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+  }, { threshold: 0.2 });
+  items.forEach((c) => io.observe(c));
+})();

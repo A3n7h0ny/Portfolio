@@ -15,6 +15,7 @@
     phoneDisplay: '073 175 3476',
     email:        'bompetshitony@gmail.com',
     resume:       { href: 'resume/cv.pdf', file: 'Anthony_Bompetshi_Resume.pdf' },
+    studioSite:   'https://neemodesign.netlify.app/',
     github:       'https://github.com/A3n7h0ny',
     instagram:    'https://instagram.com/its.juss_tony',
     tiktok:       'https://tiktok.com/@its.juss_tony',
@@ -38,13 +39,12 @@
   const A = (label, href, o = {}) => Object.assign({ label, href }, o);
 
   const CHIPS = {
-    services: 'What do you do?', skills: 'Skills', projects: 'Projects',
+    skills: 'Skills', projects: 'Projects', education: 'Background',
     availability: 'Are you available?', contact: 'Contact', about: 'About Anthony',
-    pricing: 'Pricing', resume: 'Download CV', tools: 'Tools he uses',
-    studio: 'Neemo Design Studio', location: 'Location', education: 'Background',
-    help: 'What can you answer?'
+    studio: 'Neemo Design Studio', tools: 'Tools he uses', resume: 'Download CV',
+    location: 'Location', help: 'What can you answer?'
   };
-  const DEFAULT_CHIPS = ['services', 'skills', 'projects', 'availability', 'contact'];
+  const DEFAULT_CHIPS = ['skills', 'projects', 'education', 'availability', 'contact'];
 
   const KB = [
     { id: 'greeting', maxWords: 4,
@@ -59,7 +59,7 @@
 
     { id: 'bye',
       keys: ['bye', 'goodbye', 'cya', 'see you', 'later', 'sharp'],
-      say: ['Take care. If you want to talk about a project, WhatsApp is the fastest way to reach him.',
+      say: ['Take care. If you want to connect with Anthony, WhatsApp is the fastest way to reach him.',
             { actions: [A('WhatsApp Anthony', waLink(WA_PROJECT), { primary: true })] }],
       chips: [] },
 
@@ -70,106 +70,110 @@
       chips: ['about', 'contact'] },
 
     { id: 'repair', boost: 3,
-      keys: ['repair*', 'appliance*', 'bs appliance', 'live site', 'live website'],
-      say: ['<strong>BS Appliance Expect Repair</strong> is a modern website Anthony built for an appliance repair business, giving them an online presence.',
+      keys: ['repair*', 'appliance*', 'bs appliance', 'live site', 'live website', 'client*'],
+      say: ['<strong>BS Appliance Expect Repair</strong> is a Johannesburg service business Anthony supports—he built and deployed their website (<a href="https://bsapplianceexpectrepairs.co.za/" target="_blank" rel="noopener">bsapplianceexpectrepairs.co.za</a>) with SEO, POPIA-compliant forms, and SSL, and manages their Google Business Profile and Google Ads search campaigns.',
             { actions: [A('Visit live site', CFG.liveSite, { primary: true }), A('View code', CFG.liveSiteCode)] }],
-      chips: ['projects', 'contact'] },
+      chips: ['projects', 'skills', 'studio'] },
+
+    { id: 'marketing', boost: 2,
+      keys: ['google ads', 'ads', 'adwords', 'ppc', 'seo', 'schema', 'search console', 'google business', 'gbp', 'campaign*', 'digital marketing', 'marketing'],
+      say: ['Alongside software development, Anthony handles search marketing and technical SEO—running Google Ads search campaigns, optimizing Google Business Profiles, and setting up schema markup and Search Console for local businesses like BS Appliance Expect Repair.'],
+      chips: ['repair', 'skills', 'studio'] },
+
+    { id: 'python', boost: 2,
+      keys: ['python', 'fastapi', 'flet', 'rest', 'api*', 'cravetrail', 'backend'],
+      say: ['Python is one of Anthony\'s strongest languages. He works with Object-Oriented Programming (OOP), REST APIs with <strong>FastAPI</strong>, and multi-view apps with <strong>Flet</strong>—including his FNB App Academy capstone project, <em>CraveTrail</em>.',
+            { actions: [A('See projects', '#PR', { scroll: 'PR' })] }],
+      chips: ['skills', 'projects', 'education'] },
 
     { id: 'java', boost: 1,
-      keys: ['java', 'spring', 'spring boot', 'swing', 'oop', 'desktop app*', 'clinic', 'game*'],
-      say: ["Java is his main focus. He's built a clinic management system and a rock, paper, scissors game in Java with SQL, and he's learning Spring Boot next.",
+      keys: ['java', 'swing', 'desktop app*', 'clinic', 'redstone', 'game*', 'c++'],
+      say: ['Anthony has a solid foundation in Java (Swing, NetBeans) and SQL, having built the <strong>Redstone Health Center</strong> hospital management interface and a desktop Rock, Paper, Scissors game with score history. He also has academic experience in C++.',
             { actions: [A('See projects', '#PR', { scroll: 'PR' })] }],
       chips: ['skills', 'projects'] },
 
-    { id: 'pricing',
-      keys: ['price*', 'pricing', 'cost*', 'how much', 'rate*', 'quote*', 'budget', 'charge*', 'fee*', 'afford*', 'cheap*'],
-      say: ["Pricing depends on what you need: how many pages, which features, and the timeline. The quickest way to get a number is to send Anthony a short description of your project.",
-            { actions: [A('Ask for a quote', waLink(WA_PROJECT), { primary: true }), A('Email', `mailto:${CFG.email}`)] }],
-      chips: ['services', 'projects'] },
-
     { id: 'availability',
-      keys: ['available', 'availability', 'open to work', 'hire*', 'job*', 'intern*', 'employ*', 'junior', 'position*', 'opportunit*', 'recruit*', 'vacanc*', 'full time', 'part time', 'freelanc*', 'free to work', 'taking on'],
-      say: ['Yes. Anthony is open to internships and junior developer roles, and he also takes on freelance projects.',
+      keys: ['available', 'availability', 'open to work', 'hire*', 'job*', 'intern*', 'employ*', 'junior', 'position*', 'opportunit*', 'recruit*', 'vacanc*', 'full time', 'part time', 'freelanc*', 'free to work', 'taking on', 'work with'],
+      say: ['Yes. Anthony is open to junior software and front-end developer roles or internships, and he also takes on freelance web and Google Ads projects.',
             { actions: [A('Download CV', CFG.resume.href, { download: CFG.resume.file }), A('WhatsApp', waLink(WA_PROJECT), { primary: true })] }],
-      chips: ['contact', 'projects', 'skills'] },
+      chips: ['education', 'skills', 'contact'] },
 
     { id: 'resume',
       keys: ['resume', 'cv', 'curriculum', 'download*'],
       say: ["Here's Anthony's CV.",
             { actions: [A('Download CV', CFG.resume.href, { download: CFG.resume.file, primary: true })] }],
-      chips: ['availability', 'contact'] },
+      chips: ['education', 'availability', 'contact'] },
 
     { id: 'contact',
       keys: ['contact*', 'email', 'e-mail', 'phone', 'number', 'call', 'reach', 'whatsapp', 'message', 'get in touch', 'talk', 'speak', 'dm'],
-      say: ['You can reach Anthony here:',
+      say: ['You can reach Anthony directly here:',
             { ul: [`WhatsApp: <a href="${waLink()}" target="_blank" rel="noopener">${CFG.phoneDisplay}</a>`,
                    `Email: <a href="mailto:${CFG.email}">${CFG.email}</a>`] },
             { actions: [A('WhatsApp', waLink(WA_PROJECT), { primary: true }), A('Contact form', '#CX', { scroll: 'CX' })] }],
-      chips: ['availability', 'pricing'] },
+      chips: ['availability', 'resume'] },
 
     { id: 'location',
-      keys: ['where are you', 'where is he', 'where do you live', 'where is anthony', 'location', 'located', 'based', 'live in', 'city', 'gauteng', 'south africa', 'johannesburg', 'remote*', 'province'],
-      say: ['Anthony is based in Gauteng, South Africa. He works with clients across the country and is open to remote work.'],
-      chips: ['contact', 'availability'] },
+      keys: ['where are you', 'where is he', 'where do you live', 'where is anthony', 'location', 'located', 'based', 'live in', 'city', 'gauteng', 'south africa', 'johannesburg', 'pretoria', 'remote*', 'province'],
+      say: ['Anthony is based in Johannesburg, South Africa. He works with clients across Gauteng and is open to both on-site and remote developer roles.'],
+      chips: ['availability', 'contact'] },
 
     { id: 'studio',
       keys: ['neemo', 'studio', 'agency', 'company', 'business name', 'founder', 'your business'],
-      say: ["<strong>Neemo Design Studio</strong> is Anthony's studio. It covers web design, web development and digital marketing for small and local businesses."],
-      chips: ['services', 'projects', 'contact'] },
+      say: ['<strong>Neemo Design Studio</strong> is Anthony\'s freelance web development and digital marketing studio, where he builds fast, modern websites and manages SEO and Google Ads for local businesses.',
+            { actions: [A('Visit Neemo Design Studio', CFG.studioSite, { primary: true })] }],
+      chips: ['repair', 'projects', 'skills'] },
 
     { id: 'tools',
-      keys: ['tool*', 'git', 'github', 'intellij', 'vs code', 'vscode', 'netbeans', 'adobe', 'figma', 'react', 'editor*', 'ide'],
-      say: ['He works with Git and GitHub, VS Code, IntelliJ IDEA and NetBeans, and uses Figma and Adobe for design. React and Spring Boot are next on his learning list.'],
+      keys: ['tool*', 'git', 'github', 'intellij', 'vs code', 'vscode', 'netbeans', 'canva', 'netlify', 'adobe', 'figma', 'vector*', 'logo*', 'wirefram*', 'editor*', 'ide', 'deploy*', 'hosting', 'ai'],
+      say: ['He works in VS Code and Apache NetBeans, uses Git and GitHub for version control, deploys via Netlify and GitHub Pages, uses <strong>Figma</strong> for UI/UX and wireframing, does basic graphic design and vector logo/design work in <strong>Adobe</strong> and Canva, and integrates modern AI workflows into his development process to build faster and cleaner.'],
       chips: ['skills', 'projects'] },
 
     { id: 'skills',
-      keys: ['skill*', 'stack', 'technolog*', 'language*', 'what do you know', 'proficien*', 'expert*', 'good at', 'strong*', 'html', 'css', 'javascript', 'js', 'c++', 'sql', 'ui/ux', 'ux', 'ui', 'database*'],
-      say: ["His strongest areas are UI/UX design and HTML/CSS. Java and SQL are solid. C++ and JavaScript are still developing, and he's exploring React, Spring Boot, WordPress and Python.",
+      keys: ['skill*', 'stack', 'technolog*', 'language*', 'what do you know', 'proficien*', 'expert*', 'good at', 'strong*', 'html', 'css', 'javascript', 'js', 'sql', 'ui/ux', 'ux', 'ui', 'figma', 'adobe', 'vector*', 'logo*', 'wirefram*', 'database*', 'what does he do', 'what do you do'],
+      say: ['Anthony works across front-end web development, UI/UX & design, software engineering, and search marketing—combining strong core fundamentals with modern AI-assisted workflows:',
+            { ul: ['<strong>Front-End & UI/UX:</strong> HTML5, CSS3, and Vanilla JavaScript, plus wireframing and UI/UX in Figma and basic graphic design & vector logo/design in Adobe and Canva',
+                   '<strong>Software & Backend:</strong> Python (OOP, FastAPI, Flet, REST APIs), Java (Swing), SQL, and foundational C++',
+                   '<strong>Search & Digital:</strong> Technical SEO, Google Business Profile management, and Google Ads search campaigns'] },
             { actions: [A('See skills', '#MS', { scroll: 'MS' })] }],
-      chips: ['tools', 'projects'] },
+      chips: ['tools', 'projects', 'education'] },
 
     { id: 'projects',
-      keys: ['project*', 'work', 'portfolio', 'built', 'example*', 'case stud*', 'demo*', 'sample*', 'previous', 'client*', 'show me'],
-      say: ["Here's what he's shipped so far:",
-            { ul: [`<strong>Repair service website</strong>: a live site for BS Appliance Expect Repair`,
-                   `<strong>Clinic management system</strong>: Java and SQL`,
-                   `<strong>Rock, paper, scissors game</strong>: Java desktop app with usernames and score history`] },
-            { actions: [A('Open projects', '#PR', { scroll: 'PR', primary: true }), A('Visit live site', CFG.liveSite)] }],
-      chips: ['skills', 'availability', 'contact'] },
+      keys: ['project*', 'work', 'portfolio', 'built', 'example*', 'case stud*', 'demo*', 'sample*', 'previous', 'show me', 'apex', 'fixflow', 'dandy', 'eccentric'],
+      say: ["Here's what he's built across software apps and live client websites:",
+            { ul: ['<strong>BS Appliance Expect Repair:</strong> Live multi-page website, technical SEO, Google Business Profile, and active Google Ads campaigns',
+                   '<strong>CraveTrail (FNB App Academy Capstone):</strong> Full-stack application built with a Python FastAPI backend and Flet multi-view frontend',
+                   '<strong>Redstone Health Center:</strong> Desktop hospital management interface built in Java Swing and SQL',
+                   '<strong>Neemo Design Studio & Web Concepts:</strong> Studio site and front-end builds including <em>APEX Auto Wash</em>, <em>FixFlow Repair</em>, and <em>Dandy Hair</em>'] },
+            { actions: [A('Open projects', '#PR', { scroll: 'PR', primary: true }), A('Visit live client site', CFG.liveSite)] }],
+      chips: ['skills', 'education', 'availability'] },
 
     { id: 'education',
-      keys: ['education', 'study', 'studied', 'studying', 'school', 'qualif*', 'certificat*', 'degree', 'diploma', 'learn*', 'journey', 'how long', 'when did', 'background', 'history', 'work experience', 'years of experience', 'what experience'],
-      say: ['Anthony started with HTML, CSS and JavaScript in 2021, began formal System Development studies in 2024 (C++, networks, databases, software architecture), and landed his first freelance client in 2025.',
-            { actions: [A('See his journey', '#JY', { scroll: 'JY' })] }],
-      chips: ['skills', 'projects'] },
+      keys: ['education', 'study', 'studied', 'studying', 'school', 'qualif*', 'certificat*', 'credential*', 'degree', 'diploma', 'nqf', 'seta', 'fnb', 'learn*', 'journey', 'background', 'history', 'experience'],
+      say: ['Anthony holds verified credentials in software development and digital marketing:',
+            { ul: ['<strong>Systems Development (NQF Level 4 & Level 5):</strong> MICT SETA-accredited qualification (131 credits) completed at Gauteng City College',
+                   '<strong>FNB App Academy Graduate:</strong> Completed the Python and Mobile & Web Application Development curriculum, shipping a full-stack capstone app',
+                   '<strong>Technical & Marketing Assessments:</strong> Completed Google Ads Fundamentals, AI Automation, Computer Components, and Operating Systems assessments'] },
+            { actions: [A('See his journey', '#JY', { scroll: 'JY' }), A('Download CV', CFG.resume.href, { download: CFG.resume.file })] }],
+      chips: ['skills', 'projects', 'availability'] },
 
     { id: 'social',
       keys: ['instagram', 'tiktok', 'youtube', 'social*', 'follow*', 'insta'],
       say: ["You'll find Anthony here:",
-            { actions: [A('GitHub', CFG.github), A('Instagram', CFG.instagram), A('TikTok', CFG.tiktok), A('YouTube', CFG.youtube)] }],
+            { actions: [A('GitHub', CFG.github), A('Neemo Design Studio', CFG.studioSite), A('Instagram', CFG.instagram), A('TikTok', CFG.tiktok), A('YouTube', CFG.youtube)] }],
       chips: ['contact', 'projects'] },
-
-    { id: 'services',
-      keys: ['service*', 'offer*', 'what do you do', 'what does he do', 'what can you', 'web design*', 'web development', 'website*', 'digital marketing', 'marketing', 'custom software', 'software develop*', 'designer', 'developer'],
-      say: ['Anthony works across three areas:',
-            { ul: ['<strong>Web design and development</strong>: responsive websites for businesses',
-                   '<strong>Software development</strong>: custom systems, including booking and management software',
-                   '<strong>Digital marketing</strong>: supporting the sites he builds'] },
-            { actions: [A('See projects', '#PR', { scroll: 'PR' }), A('Get a quote', waLink(WA_PROJECT), { primary: true })] }],
-      chips: ['pricing', 'projects', 'studio'] },
 
     { id: 'about',
       keys: ['who is', 'who are you', 'about', 'yourself', 'introduce*', 'tell me about', 'bio', 'profile'],
-      say: ["Anthony Bompetshi is a web designer, digital marketer and software developer based in Gauteng, South Africa. He's a System Development graduate and the founder of Neemo Design Studio."],
-      chips: ['services', 'skills', 'projects'] },
+      say: ['Anthony Bompetshi is a Johannesburg-based software and front-end web developer. He holds an MICT SETA NQF Level 5 qualification in Systems Development, completed the FNB App Academy, and runs <strong>Neemo Design Studio</strong>—building modern websites and managing Google Ads for local businesses.'],
+      chips: ['education', 'skills', 'projects'] },
 
     { id: 'help',
       keys: ['help', 'menu', 'options', 'what can you answer', 'topics'],
-      say: ['I can answer questions about what Anthony does, his skills, projects, availability, pricing and how to contact him. Pick one below or type your own.'],
-      chips: DEFAULT_CHIPS.concat(['pricing']) }
+      say: ['I can answer questions about Anthony\'s skills, background, projects, Google Ads experience, availability, and how to contact him. Pick one below or type your own.'],
+      chips: DEFAULT_CHIPS.concat(['studio', 'tools']) }
   ];
 
-  const WELCOME = ["Hi, I'm Anthony's assistant. I can answer questions about his work, skills and availability. Pick one below or type your own."];
+  const WELCOME = ["Hi, I'm Anthony's assistant. I can answer questions about his skills, background, projects, and availability. Pick one below or type your own."];
   const FALLBACK = [
     "I don't have an answer for that one. Try one of these, or message Anthony directly and he'll reply himself.",
     { actions: [A('WhatsApp Anthony', waLink(WA_PROJECT), { primary: true }), A('Email', `mailto:${CFG.email}`)] }
@@ -224,9 +228,9 @@
   }
   const plainLength = (parts) => parts.reduce((n, p) => n + (typeof p === 'string' ? p.length : 40), 0);
 
-  const ICON_CHAT  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.7 8.7 0 0 1-3.6-.8L3 21l1.9-5.1A8.4 8.4 0 1 1 21 11.5z"/><path d="M8.5 11h7M8.5 14.5h4.5"/></svg>';
-  const ICON_CLOSE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-  const ICON_SEND  = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4l17.5-7.5a1 1 0 0 0 0-1.8L3.4 3.6a1 1 0 0 0-1.4 1.2L4.5 11l9 1-9 1-2.5 6.2a1 1 0 0 0 1.4 1.2z"/></svg>';
+  const ICON_CHAT  = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.9 2 11.7c0 2.5 1.2 4.7 3.2 6.3-.2 1.4-.8 2.7-1.7 3.7a.5.5 0 0 0 .5.8c2-.2 3.7-1 4.9-1.9 1 .3 2 .4 3.1.4 5.5 0 10-3.9 10-8.8S17.500 3 12 3z"/></svg>';
+  const ICON_CLOSE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  const ICON_SEND  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.500 11.500L12 5l6.500 6.500"/></svg>';
 
   const root = document.createElement('div');
   root.id = 'abBot';
@@ -236,13 +240,13 @@
     <div class="ab-panel" id="abPanel" role="dialog" aria-modal="false" aria-label="Chat with ${CFG.botName}">
       <div class="ab-head">
         <span class="ab-avatar" id="abAvatar"><img src="${CFG.avatar}" alt=""><span class="ab-dot"></span></span>
-        <div class="ab-title"><strong>${CFG.botName}</strong><span>Automated assistant &middot; instant replies</span></div>
+        <div class="ab-title"><strong>${CFG.botName}</strong><span>Automated assistant</span></div>
         <button type="button" class="ab-btn ab-close" id="abClose" aria-label="Close chat">${ICON_CLOSE}</button>
       </div>
       <div class="ab-log" id="abLog" role="log" aria-live="polite" aria-relevant="additions"></div>
       <form class="ab-form" id="abForm" autocomplete="off">
         <input class="ab-input" id="abInput" type="text" maxlength="200" enterkeyhint="send"
-               placeholder="Ask about skills, projects, availability..." aria-label="Your message">
+               placeholder="Ask anything" aria-label="Your message">
         <button type="submit" class="ab-btn ab-send" aria-label="Send message">${ICON_SEND}</button>
       </form>
       <p class="ab-note">Pre-written answers. For anything else, message Anthony directly.</p>
@@ -280,8 +284,9 @@
     if (!ids || !ids.length) return;
     const wrap = document.createElement('div');
     wrap.className = 'ab-chips';
-    ids.forEach((id) => {
+    ids.forEach((id, n) => {
       const b = document.createElement('button');
+      b.style.setProperty('--n', n);
       b.type = 'button';
       b.className = 'ab-btn ab-chip';
       b.dataset.intent = id;
@@ -350,7 +355,12 @@
     launcher.setAttribute('aria-label', 'Close chat');
     hint.classList.remove('is-visible');
     sessionStorage.setItem('abHint', '1');
-    if (!opened) { opened = true; botSay(WELCOME, DEFAULT_CHIPS); }
+    if (!opened) {
+      opened = true;
+      const t = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      log.insertAdjacentHTML('beforeend', `<div class="ab-stamp">Today ${t}</div>`);
+      botSay(WELCOME, DEFAULT_CHIPS);
+    }
     if (!coarse) setTimeout(() => input.focus(), 220);
   }
   function closeChat(returnFocus) {
@@ -369,8 +379,11 @@
     const text = input.value.trim();
     if (!text || busy) return;
     input.value = '';
+    form.classList.remove('has-text');
     handleText(text);
   });
+
+  input.addEventListener('input', () => form.classList.toggle('has-text', input.value.trim().length > 0));
 
   log.addEventListener('click', (e) => {
     const chip = e.target.closest('.ab-chip');

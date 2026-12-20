@@ -1,0 +1,114 @@
+/* ============================================================
+   journey-premium.css — journey as an editorial timeline
+   Load AFTER home.css, together with journey-premium.js.
+   Use it INSTEAD of journey-ios.css. To go back, remove both links.
+   Big thin years on the left, text on the right, hairlines between.
+   ============================================================ */
+
+.timeline { max-width: 1000px; padding: 2rem 1.5rem 0; }
+.timeline::before { display: none; }             /* no vertical line */
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr);
+  column-gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: start;
+  margin: 0;
+  padding: 3rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  /* keeps your scroll-in reveal, just calmer */
+  opacity: 0;
+  transform: translateY(24px) scale(1) rotate(0);
+  transition: opacity 0.8s ease, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.timeline-item:nth-child(odd) { flex-direction: unset; }
+.timeline-item.show { opacity: 1; transform: none; }
+.timeline-item:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+body.light-mode .timeline-item { border-top-color: rgba(8, 15, 27, 0.14); }
+body.light-mode .timeline-item:last-child { border-bottom-color: rgba(8, 15, 27, 0.14); }
+
+/* the round icons are gone (delete this line to bring them back) */
+.timeline-icon { display: none; }
+
+/* big year (created by journey-premium.js) */
+.jy-year {
+  grid-column: 1;
+  grid-row: 1;
+  font-family: 'Oxanium', sans-serif;
+  font-size: clamp(2.4rem, 5.2vw, 4.6rem);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  color: #fff;
+}
+.timeline-item:last-child .jy-year { color: #6bbce5; }     /* the current chapter */
+body.light-mode .jy-year { color: #0b1626; }
+body.light-mode .timeline-item:last-child .jy-year { color: #1f7aa8; }
+
+/* text side: no card */
+.timeline-card,
+body.light-mode .timeline-card {
+  grid-column: 2;
+  grid-row: 1;
+  width: auto;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+          backdrop-filter: none;
+  transition: none;
+}
+.timeline-card:hover { transform: none; }
+.timeline-card::before, .timeline-card::after { display: none; }
+/* if the script isn't loaded, the card just takes the full width */
+.timeline-item:not(:has(.jy-year)) .timeline-card { grid-column: 1 / -1; }
+
+.timeline-card h3 {
+  margin: 0 0 0.9rem;
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+body.light-mode .timeline-card h3 { color: #0b1626; }
+.timeline-card h3 .animation { background: none; -webkit-text-fill-color: currentColor; animation: none; color: inherit; }
+.jy-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.timeline-card p {
+  max-width: 34em;
+  margin: 0 0 1.3rem;
+  font-size: 1.04rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.7);
+}
+body.light-mode .timeline-card p { color: rgba(8, 15, 27, 0.72); }
+
+.timeline-card .project-tech { margin: 0; gap: 8px; }
+.timeline-card .tech-tag,
+body.light-mode .timeline-card .tech-tag {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.75);
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+body.light-mode .timeline-card .tech-tag { color: #12415c; border-color: rgba(8, 15, 27, 0.16); }
+
+/* ---------- phone: year above, text below ---------- */
+@media (max-width: 760px) {
+  .timeline { padding: 1rem 1.25rem 0; }
+  .timeline-item { grid-template-columns: minmax(0, 1fr); padding: 2.2rem 0; }
+  .jy-year { font-size: 2.6rem; margin-bottom: 1.1rem; }
+  .timeline-card, body.light-mode .timeline-card { grid-column: 1; grid-row: 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .timeline-item { transition-duration: 0.01ms !important; }
+}

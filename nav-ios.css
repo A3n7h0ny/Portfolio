@@ -1,0 +1,159 @@
+/* ============================================================
+   nav-ios.css — iOS "Liquid Glass" mobile menu
+   Load AFTER home.css. Phones and tablets only (<= 900px,
+   the same breakpoint where the hamburger appears).
+   ============================================================ */
+@media (max-width: 900px) {
+
+  nav { --nv-spring: cubic-bezier(0.32, 1.3, 0.5, 1); }   /* only defines a variable: the nav bar itself is untouched */
+
+  /* dim + blur the page while the menu is open */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 998;
+    background: rgba(4, 8, 15, 0.38);
+    -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.3s ease, visibility 0s 0.3s;
+  }
+  body:has(#nav-menu.active)::before { opacity: 1; visibility: visible; pointer-events: auto; transition-delay: 0s; }
+
+  /* ---------- the menu card ---------- */
+  nav ul {
+    --nv-text:  #ffffff;
+        --nv-line:  rgba(255, 255, 255, 0.1);
+    --nv-row:   rgba(255, 255, 255, 0.13);
+
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    width: auto;
+    max-width: none;
+    height: auto;
+    max-height: calc(100vh - 96px);
+    max-height: calc(100dvh - 96px);
+    margin: 0;
+    padding: 8px;
+    gap: 0;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    text-align: left;
+    border: 0;
+    border-radius: 30px;
+    background: linear-gradient(180deg, rgba(40, 48, 68, 0.692), rgba(16, 21, 34, 0.781)) !important;
+    box-shadow: 0 30px 70px -14px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    z-index: 999;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-10px) scale(0.92);
+    transform-origin: top right;
+    transition: opacity 0.18s ease, transform 0.2s ease, visibility 0s 0.2s;
+  }
+  nav ul.active {
+    left: 0;
+    margin: 0;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+    transition: opacity 0.25s ease, transform 0.5s var(--nv-spring), visibility 0s 0s;
+  }
+
+  /* glass rim */
+  nav ul::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    background: linear-gradient(145deg, rgba(255,255,255,.55), rgba(255,255,255,.1) 30%, rgba(255,255,255,.05) 68%, rgba(255,255,255,.4));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+  }
+
+  /* ---------- rows ---------- */
+  nav ul li {
+    display: block;
+    width: 100%;
+    margin: 0;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+  nav ul.active li {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.35s ease, transform 0.5s var(--nv-spring);
+    transition-delay: calc(var(--i, 0) * 38ms + 70ms);
+  }
+  nav ul li:nth-child(1) { --i: 0; } nav ul li:nth-child(2) { --i: 1; } nav ul li:nth-child(3) { --i: 2; }
+  nav ul li:nth-child(4) { --i: 3; } nav ul li:nth-child(5) { --i: 4; } nav ul li:nth-child(6) { --i: 5; }
+  nav ul li:nth-child(7) { --i: 6; }
+  nav ul li + li { border-top: 1px solid var(--nv-line); }
+
+  nav ul li a.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 15px 18px;
+    border-radius: 22px;
+    font-family: 'Oxanium', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--nv-text) !important;
+    text-align: left;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.2s ease, transform 0.2s var(--nv-spring);
+  }
+  nav ul li a.nav-link:hover  { color: var(--nv-text) !important; }
+  nav ul li a.nav-link:active { background: var(--nv-row); transform: scale(0.98); }
+  nav ul li a.nav-link.active { background: var(--nv-row); }
+
+  /* switch off the old glass "active" effect and underline on the links */
+  nav ul li a.nav-link::before,
+  nav ul li a.nav-link::after,
+  nav ul li a.nav-link.active::before,
+  nav ul li a.nav-link.active::after { content: none !important; display: none !important; }
+
+  /* theme toggle: your original button, just centred in its own row */
+  nav ul li.theme-toggle-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 12px 12px 8px;
+  }
+
+  /* ---------- light mode ---------- */
+  body.light-mode nav ul {
+    --nv-text:  #080f1b;
+    --nv-line:  rgba(8, 15, 27, 0.09);
+    --nv-row:   rgba(8, 15, 27, 0.07);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.596), rgba(240, 246, 252, 0.801)) !important;
+    box-shadow: 0 24px 60px -16px rgba(8, 15, 27, 0.35), inset 0 1px 0 #fff;
+  }
+  body.light-mode nav ul::before {
+    background: linear-gradient(145deg, #fff, rgba(8,15,27,.06) 35%, rgba(8,15,27,.05) 65%, rgba(255,255,255,.9));
+  }
+  body.light-mode nav ul li a.nav-link,
+  body.light-mode nav ul li a.nav-link:hover { color: #080f1b !important; }
+  body.light-mode::before { background: rgba(8, 15, 27, 0.22); }
+}
+
+@media (max-width: 900px) and (prefers-reduced-motion: reduce) {
+  nav ul, nav ul li { transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+}

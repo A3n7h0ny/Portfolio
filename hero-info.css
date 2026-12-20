@@ -1,0 +1,78 @@
+/* ============================================================
+   hero-info.css — info overlay on the portrait (the .image-blur block)
+   Load AFTER home.css. Needs the block moved INSIDE .story-ring
+   (see the HTML note) so it matches the photo's exact width and corners.
+   ============================================================ */
+
+.image-blur {
+  position: absolute;
+  left: 3px;                       /* the photo has a 3px border */
+  right: 3px;
+  bottom: 3px;
+  width: auto;
+  height: auto;                    /* grows with the content, never clips */
+  padding: 64px 14px 18px;         /* top padding = the fade zone */
+  border-radius: 0 0 29px 29px;
+  background: none;
+  -webkit-backdrop-filter: none;
+          backdrop-filter: none;
+  color: #fff;
+  z-index: 20;
+  pointer-events: none;
+  box-sizing: border-box;
+  isolation: isolate;
+}
+
+/* blur that fades out smoothly towards the top (no hard edge) */
+.image-blur::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+          backdrop-filter: blur(16px) saturate(150%);
+  -webkit-mask-image: linear-gradient(to top, #000 0%, #000 55%, transparent 100%);
+          mask-image: linear-gradient(to top, #000 0%, #000 55%, transparent 100%);
+}
+/* navy tint for legibility, also fading out */
+.image-blur::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(to top, rgba(5, 10, 20, 0.82) 0%, rgba(5, 10, 20, 0.58) 50%, rgba(5, 10, 20, 0) 100%);
+}
+
+.image-info { gap: 11px; }
+.info-item  { gap: 10px; font-size: 0.8rem; line-height: 1.25; }
+.info-item span { text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35); }
+.info-item i {
+  flex: none;
+  width: 20px;
+  text-align: center;
+  font-size: 1rem;
+  background: linear-gradient(45deg, #329dd2, #7fd0f5);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+.status-dot { margin-left: 5px; margin-right: 5px; }   /* lines the dot up with the icons */
+
+/* ---------- light mode: frosted white with dark text, in your azure palette ---------- */
+body.light-mode .image-blur { background: none; color: #0b1626; }
+body.light-mode .image-blur::after {
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.92) 0%, rgba(246, 250, 254, 0.7) 50%, rgba(255, 255, 255, 0) 100%);
+}
+body.light-mode .info-item span { text-shadow: none; }
+body.light-mode .info-item i {
+  background: linear-gradient(45deg, #1f7aa8, #329dd2);
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+@media (max-width: 760px) {
+  .image-blur { padding: 56px 16px 16px; }
+  .info-item  { font-size: 0.82rem; }
+}
